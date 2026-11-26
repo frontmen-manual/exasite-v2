@@ -323,7 +323,7 @@
   function header() {
     const h = $('#hdr');
     h.innerHTML = `<div class="wrap"><a class="brand" href="#home" aria-label="Exasite — ${T('helpCenter')}, ${T('home')}"><img src="img/logo.png" alt="Exasite" width="43" height="30"><span>${T('helpCenter')}</span></a>
-      <nav class="hdr-nav" aria-label="${T('mainNav')}"><a href="#start" data-nav="start">${T('quickstart')}</a><a href="#cat-start" data-nav="cats">${T('instructions')}</a><a href="#demos" data-nav="demos">${T('demos')}</a></nav>
+      <nav class="hdr-nav" aria-label="${T('mainNav')}"><a href="#start" data-nav="start">${T('quickstart')}</a><a href="#cat-start" data-nav="cats">${T('instructions')}</a>${Object.keys(HC.demos).length ? `<a href="#demos" data-nav="demos">${T('demos')}</a>` : ''}</nav>
       <div class="hdr-search"></div>
       ${langSwitch()}
       <button type="button" class="menu-btn" aria-haspopup="dialog" aria-label="${T('openMenu')}">${SV.menu}<span>${T('menu')}</span></button></div>`;
@@ -353,7 +353,7 @@
     const curCat = curA ? curA.cat : (cur.startsWith('cat-') ? cur.slice(4) : null);
     const top = (h, k) => `<li><a href="#${h}"${cur === h ? ' aria-current="page"' : ''}>${T(k)}</a></li>`;
     return `<nav class="side" aria-label="${T('sections')}">
-      <ul class="nav-top">${top('home', 'home')}${top('start', 'quickstart')}${top('demos', 'demos')}</ul>
+      <ul class="nav-top">${top('home', 'home')}${top('start', 'quickstart')}${Object.keys(HC.demos).length ? top('demos', 'demos') : ''}</ul>
       ${S.cats.map(c => {
         const arts = S.order.filter(a => a.cat === c.id), r = arts.filter(a => isRead(a.slug)).length;
         const open = navOpen.has(c.id) || c.id === curCat;
@@ -404,7 +404,7 @@
         const arts = S.order.filter(a => a.cat === c.id), r = arts.filter(a => isRead(a.slug)).length;
         return `<a class="cat-card" href="#cat-${c.id}"><span class="ci">${SV[c.icon]}</span><h3>${esc(c.title)}</h3><p>${esc(c.desc)}</p><span class="cmeta"><span>${c.code}</span><span>${arts.length} ${T('articles')}</span>${r ? `<span>${T('readOf', { a: r, b: arts.length })}</span>` : ''}${c.draft ? `<span class="badge draft">${T('draft')}</span>` : ''}${c.uaOnly ? `<span class="badge">${T('uaOnlyBadge')}</span>` : ''}</span></a>`;
       }).join('')}</div></section>
-      <section class="sec"><div class="sec-head"><h2>${T('tryDemo')}</h2><a href="#demos">${T('allDemos')} (${demos.length}) →</a></div><div class="demo-list">${demos.slice(0, 3).map(id => demoCard(id)).join('')}</div></section>
+      ${demos.length ? `<section class="sec"><div class="sec-head"><h2>${T('tryDemo')}</h2><a href="#demos">${T('allDemos')} (${demos.length}) →</a></div><div class="demo-list">${demos.slice(0, 3).map(id => demoCard(id)).join('')}</div></section>` : ''}
       <section class="sec"><div class="sec-head"><h2>${T('toolsTitle')}</h2></div><div class="refs">
         <a class="ref-card" href="#glossary"><span class="ci">${SV.book}</span><span><b>${T('glossary')}</b><span>${T('glossaryLead')}</span></span>${SV.chevR}</a>
         <a class="ref-card" href="#icons"><span class="ci">${SV.shapes}</span><span><b>${T('icons')}</b><span>${T('iconsLead')}</span></span>${SV.chevR}</a></div></section>
