@@ -924,6 +924,14 @@
       const ta = $('[data-toart]', acts); if (ta) ta.addEventListener('click', () => closeModal(m, true));
       drawList();
       fit();
+      /* фінальний кадр: затемнення і позначка «Готово», щоб було видно, що демонстрація завершена */
+      $$('.dp-endov', stage).forEach(e => e.remove());
+      if (s.final) {
+        const ov = document.createElement('div'); ov.className = 'dp-endov';
+        ov.innerHTML = `<div class="dp-endcard"><span class="dp-endic">${SV.check}</span><b>${T('dpReady')}</b><small>${T('dpEnd', { b: total })}</small><button type="button" class="btn" data-endagain>${SV.restart}${T('dpAgain')}</button></div>`;
+        stage.appendChild(ov);
+        $('[data-endagain]', ov).addEventListener('click', () => { stopPlay(); k = 0; wrong = false; draw('[data-do]'); });
+      }
       if (focusSel) { const f = focusInList ? $(focusSel, list) : $(focusSel, acts); (f && !f.disabled ? f : $('[data-do], [data-restart]', acts)).focus(); }
       schedule();
     };
@@ -945,13 +953,13 @@
       if (D.steps[k].final) { playing = false; cursor.hidden = true; const pb = $('[data-play]', acts); if (pb) pb.remove(); return; }
       const rm = reduceMotion();
       /* темп «повільного відео»: коротке читання підказки, швидкий рух курсора, клік і одразу наступний кадр */
-      const read = Math.min(2400, 700 + tips[k].length * 12);
+      const read = Math.min(3400, 1100 + tips[k].length * 17);
       timer = setTimeout(() => {
         cursor.classList.toggle('instant', rm); moveCursor();
         timer = setTimeout(() => {
           cursor.classList.add('click');
-          timer = setTimeout(() => { cursor.classList.remove('click'); if (playing) advance('[data-play]'); }, rm ? 150 : 260);
-        }, rm ? 80 : 520);
+          timer = setTimeout(() => { cursor.classList.remove('click'); if (playing) advance('[data-play]'); }, rm ? 150 : 340);
+        }, rm ? 80 : 700);
       }, read);
     };
     scaleEl.addEventListener('click', (e) => {

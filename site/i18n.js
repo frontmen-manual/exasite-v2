@@ -38,7 +38,7 @@ window.HC_T = {
     uaOnlyBanner: '', uaOnlyBadge: '', clarifyIcons: 'Відповідність кнопок ttl / txt / gap / quo / img мікроблокам потребує підтвердження.',
     dpDemo: 'Демонстрація', dpClose: 'Закрити демонстрацію', dpProgress: 'Прогрес демонстрації', dpStep: 'Крок {a} з {b}', dpDone: 'Готово · {b} з {b}', dpBack: 'Назад', dpRestart: 'Спочатку', dpAgain: 'Пройти ще раз',
     dpDo: 'Виконати крок', dpOpenArticle: 'Відкрити інструкцію', dpWrong: 'Натисніть підсвічений елемент або кнопку «Виконати крок».', dpReady: 'Готово', dpStepsList: 'Кроки демонстрації', dpAllSteps: 'Усі кроки',
-    dpPlay: 'Покажи мені', dpPause: 'Пауза', dpPlaying: 'Демонстрація йде сама. Натисніть «Пауза», щоб зупинити.', dpResult: 'Результат', dpUaOnly: '',
+    dpEnd: 'Демонстрацію завершено · {b} з {b} кроків', dpPlay: 'Покажи мені', dpPause: 'Пауза', dpPlaying: 'Демонстрація йде сама. Натисніть «Пауза», щоб зупинити.', dpResult: 'Результат', dpUaOnly: '',
     lang: 'Мова центру допомоги', langUk: 'UA', langEn: 'EN', stepWord: 'Крок'
   },
   en: {
@@ -79,7 +79,7 @@ window.HC_T = {
     uaOnlyBanner: 'This guide is not available in English yet, so it is shown in Ukrainian.', uaOnlyBadge: 'UA only', clarifyIcons: 'The mapping of ttl / txt / gap / quo / img to micro blocks still needs confirmation.',
     dpDemo: 'Demo', dpClose: 'Close demo', dpProgress: 'Demo progress', dpStep: 'Step {a} of {b}', dpDone: 'Done · {b} of {b}', dpBack: 'Back', dpRestart: 'Restart', dpAgain: 'Play again',
     dpDo: 'Do this step', dpOpenArticle: 'Open the guide', dpWrong: 'Click the highlighted element or the “Do this step” button.', dpReady: 'Done', dpStepsList: 'Demo steps', dpAllSteps: 'All steps',
-    dpPlay: 'Show me', dpPause: 'Pause', dpPlaying: 'The demo is playing by itself. Press “Pause” to stop.', dpResult: 'Result', dpUaOnly: 'This demo is available in Ukrainian only for now.',
+    dpEnd: 'Demo complete · {b} of {b} steps', dpPlay: 'Show me', dpPause: 'Pause', dpPlaying: 'The demo is playing by itself. Press “Pause” to stop.', dpResult: 'Result', dpUaOnly: 'This demo is available in Ukrainian only for now.',
     lang: 'Help Center language', langUk: 'UA', langEn: 'EN', stepWord: 'Step'
   }
 };
