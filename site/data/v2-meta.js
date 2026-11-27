@@ -53,7 +53,7 @@ HC.quickstart = {
     { slug: 'workspace', note: 'Де які панелі й кнопки' },
     { slug: 'open-page', demo: 'open-page', note: 'Як дістатися до потрібної сторінки' },
     { slug: 'edit-text', demo: 'edit-text', note: 'Як змінити текст — збереження автоматичне' },
-    { slug: 'replace-image', demo: 'replace-image', note: 'Як замінити фото з фотобанку' },
+    { slug: 'replace-image', demo: 'photo-to-block', note: 'Як замінити фото з фотобанку' },
     { slug: 'visitor-preview', demo: 'visitor-check', note: 'Як перевірити сторінку очима відвідувача' }
   ]
 };
@@ -76,3 +76,55 @@ HC.support = {
   email: 'manager@example.com',
   test: true
 };
+
+/* Псевдоніми старих адрес статей (аудит 27.11, HC-03). Статті об’єднували й перейменовували —
+   старі закладки й посилання ведуть сюди. Правило: адресу статті не видаляємо, а додаємо псевдонім. */
+HC.aliases = {
+  'page-activity': 'page-settings--page-activity', 'menu-visibility': 'page-settings--menu-visibility',
+  'page-open-options': 'page-settings', 'page-language-options': 'page-settings', 'page-general-options': 'page-settings', 'page-save-check': 'page-settings', 'faq-pages': 'page-settings',
+  'redirects': 'page-urls--redirects', 'redirects-what': 'page-urls--redirects', 'redirects-list': 'page-urls--redirects', 'redirects-add': 'page-urls--redirects', 'redirects-edit': 'page-urls--redirects', 'faq-redirects': 'page-urls--redirects',
+  'hidden-content': 'publish-model--hidden-content', 'publish-check': 'publish-model--publish-check',
+  'settings': 'users-roles--settings', 'settings-where': 'users-roles--settings', 'settings-admin': 'users-roles--settings', 'settings-social': 'users-roles--settings', 'settings-scripts': 'users-roles--settings', 'settings-microdata': 'users-roles--settings', 'settings-security': 'users-roles--settings', 'faq-settings': 'users-roles--settings',
+  'add-language': 'languages--add-language', 'auto-translate': 'languages--auto-translate',
+  'snapshot-block': 'snapshots--snapshot-block', 'snapshot-zone': 'snapshots--snapshot-zone',
+  'task-news': 'db-cards', 'task-service-page': 'create-page', 'task-update-text': 'edit-text', 'task-rename-page': 'page-urls', 'task-reuse-block': 'snapshots',
+  'top-panel': 'menus', 'left-panel': 'workspace', 'grid-hidden': 'publish-model--hidden-content', 'profile-language': 'menus', 'faq-start': 'faq',
+  'site-structure-basics': 'structure-overview', 'faq-structure': 'faq',
+  'add-microblock': 'add-block', 'edit-button': 'modules-library', 'block-actions': 'block-select', 'two-columns': 'create-zone', 'spacing-basics': 'spacing', 'faq-builder': 'faq',
+  'spacing-concepts': 'spacing', 'grid-page': 'grid', 'spacing-boundaries': 'spacing', 'spacing-vertical': 'spacing', 'spacing-offset': 'spacing', 'spacing-auto-manual': 'spacing', 'spacing-zone-or-block': 'spacing', 'spacing-two-columns': 'spacing', 'spacing-desktop-mobile': 'mobile-spacing', 'spacing-howto': 'spacing', 'spacing-global': 'spacing-settings', 'spacing-check': 'spacing', 'faq-spacing': 'faq',
+  'media-where': 'photobank', 'photobank-upload': 'photobank', 'photobank-describe': 'photo-details', 'media-on-page': 'block-images', 'videobank-edit': 'videobank', 'faq-media': 'faq',
+  'db-what': 'databases', 'db-list': 'databases', 'db-create': 'databases', 'db-link-section': 'db-sections', 'db-add-element': 'db-cards', 'db-element-page': 'db-cards', 'db-tags': 'tags', 'faq-db': 'faq'
+};
+
+/* Синоніми пошуку (аудит 27.11, HC-04): слова в одній групі шукаються одне за одним.
+   Додавайте слова, якими клієнти реально питають; англійські — щоб пошук працював і в EN-режимі. */
+HC.synonyms = [
+  ['фото', 'зображення', 'картинка', 'картинку', 'картинки', 'фотка', 'фотку', 'фотографія', 'фотографію', 'image', 'images', 'photo', 'picture'],
+  ['змінити', 'замінити', 'поміняти', 'оновити', 'редагувати', 'виправити', 'change', 'edit', 'replace', 'update'],
+  ['редирект', 'редірект', 'переадресація', 'переадресацію', 'перенаправлення', 'перенаправити', 'redirect', 'redirects'],
+  ['аліас', 'alias', 'slug', 'url'],
+  ['снапшот', 'снапшоти', 'snapshot', 'snapshots'],
+  ['переклад', 'автопереклад', 'перекласти', 'перекладач', 'translate', 'translation', 'deepl'],
+  ['відступ', 'відступи', 'padding', 'margin', 'spacing'],
+  ['кеш', 'cache', 'f5', 'перезавантажте'],
+  ['історія', 'undo', 'відкат', 'відновити', 'повернути'],
+  ['мобільна', 'мобільний', 'мобільну', 'телефон', 'телефоні', 'смартфон', 'смартфоні', 'mobile', 'phone'],
+  ['жирний', 'жирним', 'курсив', 'bold', 'italic', 'форматування'],
+  ['гіперпосилання', 'посилання', 'link', 'links'],
+  ['cms', 'адмінка', 'адмінку', 'адмінпанель', 'admin', 'платформа'],
+  ['h1', 'h2', 'heading', 'заголовок'],
+  ['сторінка', 'сторінку', 'page', 'pages'],
+  ['блок', 'block', 'blocks', 'модуль'],
+  ['мова', 'мову', 'мови', 'language', 'languages'],
+  ['новина', 'новину', 'новини', 'news', 'картка'],
+  ['опублікувати', 'публікація', 'публікацію', 'publish', 'увімкнути'],
+  ['пароль', 'password'],
+  ['текст', 'тексти', 'text', 'texts'],
+  ['title', 'назва'],
+  ['створити', 'create', 'додати', 'add', 'new'],
+  ['видалити', 'delete', 'remove'],
+  ['користувач', 'користувача', 'user', 'users', 'роль', 'role', 'права'],
+  ['меню', 'menu', 'навігація'],
+  ['футер', 'footer', 'підвал'], ['хедер', 'header', 'шапка'],
+  ['сітка', 'grid', 'колонки']
+];

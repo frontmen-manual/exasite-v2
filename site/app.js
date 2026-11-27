@@ -184,25 +184,46 @@
   function matchDocs(terms) {
     const res = [];
     index().docs.forEach(d => {
-      let score = 0;
+      let score = 0, inTitle = 0;
       for (const t of terms) {
-        const s = stem(t), has = (f) => f.includes(t) || f.includes(s);
-        const inT = has(d.title), inL = has(d.lead), inH = has(d.head), inB = has(d.body);
-        if (!(inT || inL || inH || inB)) return;
-        score += (inT ? 10 : 0) + (inH ? 5 : 0) + (inL ? 4 : 0) + (inB ? 1 + Math.min(4, d.body.split(s).length - 1) * .5 : 0) + (d.title.includes(t) ? 3 : 0);
+        let best = null, bestT = false;
+        for (const x of alts(t)) {
+          const s = stem(x), has = (f) => f.includes(x) || f.includes(s);
+          const inT = has(d.title), inL = has(d.lead), inH = has(d.head), inB = has(d.body);
+          if (!(inT || inL || inH || inB)) continue;
+          const sc = (inT ? 10 : 0) + (inH ? 5 : 0) + (inL ? 4 : 0) + (inB ? 1 + Math.min(4, d.body.split(s).length - 1) * .5 : 0) + (d.title.includes(x) ? 3 : 0) - (x === t ? 0 : 1);
+          if (best === null || sc > best) best = sc;
+          if (inT) bestT = true;
+        }
+        if (best === null) return;
+        score += best; if (bestT) inTitle++;
       }
+      if (inTitle === terms.length) score += 15; /* усі слова запиту (чи їхні синоніми) — у назві статті */
       res.push({ a: d.a, score, snip: snippet(d, terms) });
     });
     return res.sort((x, y) => y.score - x.score);
   }
-  const anyDoc = (t) => { const s = stem(t); return index().docs.some(d => d.title.includes(s) || d.head.includes(s) || d.lead.includes(s) || d.body.includes(s)); };
+  /* Синоніми пошуку (HC.synonyms у data/v2-meta.js): «картинка» шукається як «фото», «зображення»… */
+  let SYN = null;
+  const synMap = () => {
+    if (SYN) return SYN;
+    SYN = new Map();
+    (HC.synonyms || []).forEach(g => { const ws = g.map(norm); ws.forEach(w => { SYN.set(w, ws); SYN.set(stem(w), ws); }); });
+    return SYN;
+  };
+  const alts = (t) => { const g = synMap().get(t) || synMap().get(stem(t)); return g ? [t, ...g.filter(x => x !== t)] : [t]; };
+  const STOP = new Set(['як', 'що', 'де', 'чи', 'на', 'до', 'по', 'за', 'зі', 'із', 'чому', 'мені', 'можна', 'треба', 'потрібно', 'how', 'to', 'the', 'do', 'can', 'my']);
+  const anyDoc = (t) => alts(t).some(x => { const s = stem(x); return index().docs.some(d => d.title.includes(s) || d.head.includes(s) || d.lead.includes(s) || d.body.includes(s)); });
   function correct(t) {
     if (anyDoc(t)) return t;
-    if (LANG === 'uk' && /^[a-z;'\[\],.]+$/.test(t)) { const sw = swapLayout(t); if (anyDoc(sw)) return sw; }
+    /* набрано в англійській розкладці: «gjvbkrf» → «помилка»; короткі (pdf → «зва») не чіпаємо */
+    if (LANG === 'uk' && t.length >= 4 && /^[a-z;'\[\],.]+$/.test(t)) { const sw = swapLayout(t); if (anyDoc(sw)) return sw; }
     if (t.length < 4) return null;
     const max = t.length <= 5 ? 1 : t.length <= 9 ? 2 : 3;
+    const latin = /[a-z]/.test(t); /* не «виправляємо» латиницю кирилицею (pdf → зва) */
     let best = null, bd = max + 1, bf = 0;
     for (const [w, f] of index().vocab) {
+      if (/[a-z]/.test(w) !== latin) continue;
       const d = lev(t, w.length > t.length + 3 ? w.slice(0, t.length + 1) : w, max);
       if (d < bd || (d === bd && f > bf)) { best = w; bd = d; bf = f; }
     }
@@ -210,7 +231,7 @@
   }
   /* Повертає { results, terms, corrected } */
   function search(q) {
-    const terms = words(q);
+    const all = words(q), terms = all.filter(t => !STOP.has(t)).length ? all.filter(t => !STOP.has(t)) : all;
     if (!terms.length) return { results: [], terms };
     let results = matchDocs(terms);
     if (results.length) return { results, terms };
@@ -357,7 +378,7 @@
       ${S.cats.map(c => {
         const arts = S.order.filter(a => a.cat === c.id), r = arts.filter(a => isRead(a.slug)).length;
         const open = navOpen.has(c.id) || c.id === curCat;
-        return `<div class="nav-grp${open ? ' open' : ''}" data-grp="${c.id}"><div class="nav-gh"><a href="#cat-${c.id}"${cur === 'cat-' + c.id ? ' aria-current="page"' : ''}><small>${c.code}${c.uaOnly ? ' · ' + T('uaOnlyBadge') : ''}</small><span>${esc(c.title)}</span><span class="nav-cnt">${T('readOf', { a: r, b: arts.length })}</span></a>
+        return `<div class="nav-grp${open ? ' open' : ''}" data-grp="${c.id}"><div class="nav-gh"><a href="#cat-${c.id}"${cur === 'cat-' + c.id ? ' aria-current="page"' : ''}><small>${c.code}${c.uaOnly ? ' · ' + T('uaOnlyBadge') : ''}</small><span>${esc(c.title)}</span></a>
           <button type="button" class="nav-tg" data-navtg="${c.id}" aria-expanded="${open}" aria-label="${esc(T(open ? 'collapse' : 'expand', { t: c.title }))}">${SV.chev}</button></div>
         <ul${open ? '' : ' hidden'}>
         ${arts.map(a => `<li><a href="#${a.slug}"${curA && curA.slug === a.slug ? ' aria-current="page"' : ''}${a.uaOnly ? ' lang="uk"' : ''}><span>${esc(a.title)}</span>${isRead(a.slug) ? `<span class="tick" role="img" aria-label="${T('read')}">${SV.check}</span>` : ''}</a></li>`).join('')}
@@ -381,8 +402,9 @@
   const qsLessons = () => HC.quickstart.lessons.map(l => Object.assign({}, l, { note: LANG === 'en' ? (HC.en.quickstart.notes[l.slug] || l.note) : l.note }));
   const qsLead = () => (LANG === 'en' ? HC.en.quickstart.lead : HC.quickstart.lead);
   const popular = () => (LANG === 'en' ? HC.en.popular : HC.popular);
-  const popHref = (p) => `#${p.slug}${p.section ? '--' + p.section : ''}`;
-  const tiles = (list) => `<div class="tiles">${list.map(p => `<a class="tile" href="${popHref(p)}"><span class="tile-ic">${TILE[p.icon] || TILE.find}</span><span class="tile-t">${esc(p.title)}</span>${S.BY[p.slug] && S.BY[p.slug].uaOnly ? `<span class="tile-b">${T('uaOnlyBadge')}</span>` : ''}${SV.chevR}</a>`).join('')}</div>`;
+  /* slug може бути «стаття#розділ» — у посилання йде «#стаття--розділ» (як у словнику й глосарії) */
+  const popHref = (p) => p.section ? `#${p.slug}--${p.section}` : moreHref(p.slug);
+  const tiles = (list) => `<div class="tiles">${list.map(p => `<a class="tile" href="${popHref(p)}"><span class="tile-ic">${TILE[p.icon] || TILE.find}</span><span class="tile-t">${esc(p.title)}</span>${S.BY[p.slug.split('#')[0]] && S.BY[p.slug.split('#')[0]].uaOnly ? `<span class="tile-b">${T('uaOnlyBadge')}</span>` : ''}${SV.chevR}</a>`).join('')}</div>`;
 
   /* ---------- сторінки ---------- */
   function viewHome() {
@@ -717,7 +739,10 @@
   /* ---------- маршрутизація ---------- */
   function route(keepScroll) {
     closeAllModals(true); closeTerm();
-    const h = decodeURIComponent(location.hash.slice(1));
+    let h = decodeURIComponent(location.hash.slice(1)).replace('#', '--');
+    /* старі адреси статей (до об’єднання розділів) → нові; HC.aliases у data/v2-meta.js */
+    const al = HC.aliases && !S.BY[h.split('--')[0]] && HC.aliases[h.split('--')[0]];
+    if (al) { h = al; history.replaceState(null, '', '#' + al); }
     const [base, sec] = h.split('--');
     let title = null, navKey = '';
     const curA = S.BY[base];
