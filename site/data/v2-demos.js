@@ -8,7 +8,7 @@
   HC.demoText = { en: {} };
   Object.keys(SPEC).forEach((id) => {
     const d = SPEC[id];
-    HC.demos[id] = { title: d.title, article: d.article, source: d.source, result: d.result,
+    HC.demos[id] = { thumb: d.steps[d.steps.length - 1].img, title: d.title, article: d.article, source: d.source, result: d.result,
       steps: d.steps.map((s) => s.hot ? { tip: s.tip, target: 't', render: () => scene(s.img, s.hot) } : { final: true, render: () => scene(s.img) }) };
     const a = (HC.articles || []).find((x) => x.slug === d.article);
     if (a && !a.demo) a.demo = id;

@@ -424,7 +424,7 @@
   function demoCard(id) {
     const m = demoMeta(id), D = m.D, art = DATA.uk.BY[D.article];
     const img = art && findFirstImg(art);
-    return `<div class="demo-card"><div class="dthumb">${img ? `<img src="img/${img}.webp" alt="" loading="lazy">` : ''}</div>
+    return `<div class="demo-card"><div class="dthumb">${D.thumb ? `<img src="img/demo/${D.thumb}.webp" alt="" loading="lazy">` : img ? `<img src="img/${img}.webp" alt="" loading="lazy">` : ''}</div>
       <h3${LANG === 'en' && !m.en ? ' lang="uk"' : ''}>${esc(m.title)}</h3><div class="dmeta"><span>${D.steps.length - 1} ${T('steps')}</span><span>${esc(m.source)}</span>${LANG === 'en' && !m.en ? `<span class="badge">${T('uaOnlyBadge')}</span>` : ''}${P.demos[id] ? `<span class="badge read">${SV.check}${T('passedDemo')}</span>` : ''}</div>
       <button type="button" class="btn primary" data-demo="${id}">${SV.play}${T('startDemo')}</button></div>`;
   }

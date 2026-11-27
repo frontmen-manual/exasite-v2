@@ -51,10 +51,10 @@ HC.quickstart = {
     { slug: 'platform-basics', note: 'Сторінка → зона → блок → елемент' },
     { slug: 'login', note: 'Вхід на платформу' },
     { slug: 'workspace', note: 'Де які панелі й кнопки' },
-    { slug: 'open-page', note: 'Як дістатися до потрібної сторінки' },
-    { slug: 'edit-text', note: 'Як змінити текст — збереження автоматичне' },
-    { slug: 'replace-image', note: 'Як замінити фото з фотобанку' },
-    { slug: 'visitor-preview', note: 'Як перевірити сторінку очима відвідувача' }
+    { slug: 'open-page', demo: 'open-page', note: 'Як дістатися до потрібної сторінки' },
+    { slug: 'edit-text', demo: 'edit-text', note: 'Як змінити текст — збереження автоматичне' },
+    { slug: 'replace-image', demo: 'replace-image', note: 'Як замінити фото з фотобанку' },
+    { slug: 'visitor-preview', demo: 'visitor-check', note: 'Як перевірити сторінку очима відвідувача' }
   ]
 };
 
