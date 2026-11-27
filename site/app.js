@@ -321,11 +321,12 @@
         if (active >= 0 && opts2[active]) { const o = opts2[active], href = o.getAttribute('href'); o.click(); location.hash = href; return; }
         const q = input.value.trim(); if (!q) return;
         lastQuery = q; close();
-        if (opts.onSubmit) opts.onSubmit(q); else go('search');
+        if (opts.onSubmit) opts.onSubmit(q); else go('search?q=' + encodeURIComponent(q));
       }
     });
     clear.addEventListener('click', () => { input.value = ''; sync(); renderPop(); input.focus(); });
-    document.addEventListener('click', (e) => { if (!wrap.contains(e.target)) close(); });
+    const outside = (e) => { if (!wrap.isConnected) { document.removeEventListener('click', outside); return; } if (!wrap.contains(e.target) && !(e.target.closest && e.target.closest('[data-hint]'))) close(); };
+    document.addEventListener('click', outside);
     sync();
     return wrap;
   }
@@ -526,6 +527,7 @@
       <div class="page-head"><h1 tabindex="-1">${T('searchTitle')}</h1></div><div id="sp-box"></div><div id="sp-res" aria-live="polite" style="margin-top:20px"></div></main></div>`;
     const render = (q) => {
       lastQuery = q; const out = $('#sp-res');
+      try { const t = (q || '').trim(); history.replaceState(null, '', t.length >= 2 ? '#search?q=' + encodeURIComponent(t) : '#search'); } catch (e) { /* адресу не оновлено */ }
       if (!q || q.trim().length < 2) { out.innerHTML = `<p style="color:var(--muted)">${T('minChars')}</p>`; return; }
       const r = search(q), g = glossaryHits(r.terms);
       const gHtml = g.length ? `<div class="sr-terms"><span>${T('termsMatch')}:</span>${g.map(x => `<a href="#glossary--${x.id}">${esc(x.term)}</a>`).join('')}</div>` : '';
@@ -765,7 +767,7 @@
     if (!h || h === 'home') { title = viewHome(); }
     else if (h === 'start') { title = viewStart(); navKey = 'start'; }
     else if (h === 'demos') { title = viewDemos(); navKey = 'demos'; }
-    else if (h === 'search') { title = viewSearch(); }
+    else if (h === 'search' || h.startsWith('search?')) { const m = h.match(/^search\?q=(.*)$/); if (m) lastQuery = m[1]; title = viewSearch(); }
     else if (h === 'map') { title = viewMap(); }
     else if (base === 'glossary') { title = viewGlossary(); }
     else if (base === 'icons') { title = viewIcons(); }
@@ -782,7 +784,7 @@
       requestAnimationFrame(() => { target.scrollIntoView({ block: 'start' }); target.setAttribute('tabindex', '-1'); target.focus({ preventScroll: true }); });
     } else {
       scrollTo(0, 0);
-      if (!firstRender && h !== 'search') { const h1 = $('h1', app); if (h1) h1.focus({ preventScroll: true }); }
+      if (!firstRender && !h.startsWith('search')) { const h1 = $('h1', app); if (h1) h1.focus({ preventScroll: true }); }
     }
     firstRender = false;
   }
