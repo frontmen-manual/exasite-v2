@@ -290,9 +290,9 @@
     wrap.setAttribute('role', 'search');
     wrap.innerHTML = `<label class="sr-only" for="${id}">${T('searchLabel')}</label>
       <div class="search-box">${SV.search}<input id="${id}" type="search" autocomplete="off" spellcheck="false" placeholder="${esc(opts.placeholder || T('searchPh'))}" aria-controls="${id}-pop" aria-expanded="false" enterkeyhint="search">
-      <button type="button" class="search-clear" aria-label="${T('clearSearch')}" hidden>${SV.x}</button>${opts.kbd ? '<span class="search-kbd" aria-hidden="true">/</span>' : ''}</div>
+      <button type="button" class="search-clear" aria-label="${T('clearSearch')}" hidden>${SV.x}</button>${opts.kbd ? '<span class="search-kbd" aria-hidden="true">/</span>' : ''}<button type="button" class="search-go" aria-label="${T('searchGo')}" title="${T('searchGo')}"><span>${T('searchGo')}</span>${SV.arrow}</button></div>
       <div class="search-pop" id="${id}-pop" role="listbox" aria-label="${T('searchResults')}" hidden></div>`;
-    const input = $('input', wrap), clear = $('.search-clear', wrap), pop = $('.search-pop', wrap), kbd = $('.search-kbd', wrap);
+    const input = $('input', wrap), clear = $('.search-clear', wrap), pop = $('.search-pop', wrap), kbd = $('.search-kbd', wrap), goBtn = $('.search-go', wrap);
     input.value = opts.value || '';
     let active = -1;
     const sync = () => { clear.hidden = !input.value; if (kbd) kbd.hidden = !!input.value; };
@@ -325,6 +325,11 @@
       }
     });
     clear.addEventListener('click', () => { input.value = ''; sync(); renderPop(); input.focus(); });
+    goBtn.addEventListener('click', () => {  /* кнопка «Знайти» = Enter */
+      const q = input.value.trim(); if (q.length < 2) { input.focus(); return; }
+      lastQuery = q; close();
+      if (opts.onSubmit) opts.onSubmit(q); else go('search?q=' + encodeURIComponent(q));
+    });
     const outside = (e) => { if (!wrap.isConnected) { document.removeEventListener('click', outside); return; } if (!wrap.contains(e.target) && !(e.target.closest && e.target.closest('[data-hint]'))) close(); };
     document.addEventListener('click', outside);
     sync();

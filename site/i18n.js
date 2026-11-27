@@ -3,7 +3,7 @@ window.HC_T = {
   uk: {
     helpCenter: 'Центр допомоги', home: 'Головна', quickstart: 'Швидкий старт', instructions: 'Інструкції', demos: 'Демонстрації', glossary: 'Глосарій', icons: 'Словник іконок', map: 'Карта відповідності',
     menu: 'Меню', openMenu: 'Відкрити меню й пошук', closeMenu: 'Закрити меню', mainNav: 'Основна навігація', sections: 'Розділи інструкції', skip: 'Перейти до вмісту',
-    searchLabel: 'Пошук в інструкціях', searchPh: 'Пошук в інструкціях', searchPhBig: 'Наприклад: як змінити зображення', clearSearch: 'Очистити пошук', searchResults: 'Результати пошуку',
+    searchLabel: 'Пошук в інструкціях', searchGo: 'Знайти', searchPh: 'Пошук в інструкціях', searchPhBig: 'Наприклад: як змінити зображення', clearSearch: 'Очистити пошук', searchResults: 'Результати пошуку',
     allResults: 'Усі результати', minChars: 'Введіть щонайменше два символи. Пошук іде по заголовках і текстах усіх інструкцій, з урахуванням словоформ і одруківок.',
     found: 'Знайдено', nothing: 'Нічого не знайдено за запитом «{q}».', nothingHint: 'Перевірте написання або спробуйте коротше слово.', didYouMean: 'Можливо, ви мали на увазі:',
     corrected: 'За запитом «{q}» нічого не знайдено. Показано результати для «{c}».', tryTopics: 'Популярні завдання', termsMatch: 'Терміни з глосарія',
@@ -44,7 +44,7 @@ window.HC_T = {
   en: {
     helpCenter: 'Help Center', home: 'Home', quickstart: 'Quick start', instructions: 'Guides', demos: 'Demos', glossary: 'Glossary', icons: 'Icon dictionary', map: 'Coverage map',
     menu: 'Menu', openMenu: 'Open menu and search', closeMenu: 'Close menu', mainNav: 'Main navigation', sections: 'Guide sections', skip: 'Skip to content',
-    searchLabel: 'Search the guides', searchPh: 'Search the guides', searchPhBig: 'For example: how to replace an image', clearSearch: 'Clear search', searchResults: 'Search results',
+    searchLabel: 'Search the guides', searchGo: 'Search', searchPh: 'Search the guides', searchPhBig: 'For example: how to replace an image', clearSearch: 'Clear search', searchResults: 'Search results',
     allResults: 'All results', minChars: 'Type at least two characters. Search covers the titles and text of all guides and tolerates typos.',
     found: 'Found', nothing: 'Nothing found for “{q}”.', nothingHint: 'Check the spelling or try a shorter word.', didYouMean: 'Did you mean:',
     corrected: 'Nothing found for “{q}”. Showing results for “{c}”.', tryTopics: 'Popular tasks', termsMatch: 'Glossary terms',
