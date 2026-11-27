@@ -11,10 +11,6 @@ HC.articles.push(
  "outcome": "Ви знатимете, що бачать відвідувачі, і перевірите сторінку перед показом.",
  "blocks": [
   {
-   "t": "p",
-   "html": "У цій статті: [[publish-model#publish-model|Коли зміни бачать відвідувачі]] · [[publish-model#hidden-content|«Відображати приховане»]] · [[publish-model#publish-check|Чек-лист перед тим, як показати сторінку]]."
-  },
-  {
    "t": "h2",
    "id": "publish-model",
    "text": "Коли зміни бачать відвідувачі"

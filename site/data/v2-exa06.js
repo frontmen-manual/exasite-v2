@@ -11,10 +11,6 @@ HC.articles.push(
  "outcome": "Ви знатимете, як зберегти блок або зону і вставити копію на будь-яку сторінку.",
  "blocks": [
   {
-   "t": "p",
-   "html": "У цій статті: [[snapshots#snapshots|Що таке снапшоти]] · [[snapshots#snapshot-block|Як зберегти й вставити блок]] · [[snapshots#snapshot-zone|Збережені зони]]."
-  },
-  {
    "t": "h2",
    "id": "snapshots",
    "text": "Що таке снапшоти"

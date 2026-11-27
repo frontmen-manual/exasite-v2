@@ -104,7 +104,7 @@
   function linkify(text) {
     return text.split(/(<[^>]+>)/).map(part => {
       if (part.startsWith('<')) return part;
-      return part.replace(/\bEXA-(0[1-9]|1[0-2]|X)(?![\w-])/g, (m) => {
+      return part.replace(/\bEXA-(0[1-9]|1[0-4]|X)(?![\w-])/g, (m) => {
         const c = S.CODE2CAT[m];
         if (c) return `<a class="chip-link" href="#cat-${c.id}">${m}</a>`;
         const t = HC.meta.planned[m];
@@ -322,9 +322,9 @@
     const s = HC.support; if (!s) return '';
     return `<aside class="support${compact ? ' compact' : ''}" aria-labelledby="sup-h-${compact ? 'c' : 'f'}">
       <div class="sup-ic">${SV.mail}</div>
-      <div class="sup-body"><h2 id="sup-h-${compact ? 'c' : 'f'}">${T('support')}</h2><p>${T('supportText')}</p>
-        <p class="sup-who"><b>${esc(s.name)}</b> · ${esc(s.role[LANG] || s.role.uk)}${s.test ? ` <span class="badge draft">${T('testData')}</span>` : ''}</p></div>
-      <div class="sup-acts"><a class="btn primary" href="mailto:${esc(s.email)}">${SV.mail}<span>${esc(s.email)}</span></a><button type="button" class="btn" data-copy="${esc(s.email)}">${SV.copy}${T('copyEmail')}</button></div></aside>`;
+      <div class="sup-body"><h2 id="sup-h-${compact ? 'c' : 'f'}">${T('support')}</h2><p>${T(s.email ? 'supportText' : 'supportTextNoContact')}</p>
+        ${s.name ? `<p class="sup-who"><b>${esc(s.name)}</b> · ${esc(s.role[LANG] || s.role.uk)}</p>` : ''}</div>
+      ${s.email ? `<div class="sup-acts"><a class="btn primary" href="mailto:${esc(s.email)}">${SV.mail}<span>${esc(s.email)}</span></a><button type="button" class="btn" data-copy="${esc(s.email)}">${SV.copy}${T('copyEmail')}</button></div>` : ''}</aside>`;
   }
   document.addEventListener('click', (e) => {
     const b = e.target.closest('[data-copy]'); if (!b) return;
@@ -351,8 +351,8 @@
     $('.hdr-search', h).appendChild(searchUI({ id: 'hdr', kbd: true }));
     $('.menu-btn', h).addEventListener('click', (e) => openDrawer(e.currentTarget));
     $('#skip').textContent = T('skip');
-    $('#ftr').innerHTML = `<div class="wrap ftr-in"><span>Exasite · ${T('helpCenter').toLowerCase()} ${LANG === 'en' ? `Content: Exasite guide EXA-01…EXA-14, Ukrainian v2.0 (interface as of ${HC.meta.updated}); English version in progress.` : `Зміст: інструкція Exasite EXA-01…EXA-14, UA v2.0 (інтерфейс станом на ${HC.meta.updated}).`}</span>
-      <span><a href="#glossary">${T('glossary')}</a> · <a href="#icons">${T('icons')}</a> · <a href="#map">${T('map')}</a> · <a href="#start">${T('resetProgress')}</a></span></div>`;
+    $('#ftr').innerHTML = `<div class="wrap ftr-in"><span>Exasite · ${T('helpCenter').toLowerCase()} · ${LANG === 'en' ? `Content: Exasite guide EXA-01…EXA-14, Ukrainian v2.0 (interface as of ${HC.meta.updated}); English version in progress.` : `Зміст: інструкція Exasite EXA-01…EXA-14, UA v2.0 (інтерфейс станом на ${HC.meta.updated}).`}</span>
+      <span><a href="#glossary">${T('glossary')}</a> · <a href="#icons">${T('icons')}</a> · <a href="#start">${T('resetProgress')}</a></span></div>`;
   }
   const langSwitch = () => `<div class="lang-sw" role="group" aria-label="${T('lang')}"><button type="button" data-lang="uk" lang="uk" aria-pressed="${LANG === 'uk'}" aria-label="Українська">UA</button><button type="button" data-lang="en" lang="en" aria-pressed="${LANG === 'en'}" aria-label="English">EN</button></div>`;
   document.addEventListener('click', (e) => {
@@ -401,6 +401,7 @@
   }
   const qsLessons = () => HC.quickstart.lessons.map(l => Object.assign({}, l, { note: LANG === 'en' ? (HC.en.quickstart.notes[l.slug] || l.note) : l.note }));
   const qsLead = () => (LANG === 'en' ? HC.en.quickstart.lead : HC.quickstart.lead);
+  const plArticles = (n) => { if (LANG === 'en') return n === 1 ? 'article' : 'articles'; const d = n % 10, h = n % 100; return d === 1 && h !== 11 ? 'стаття' : d >= 2 && d <= 4 && (h < 12 || h > 14) ? 'статті' : 'статей'; };
   const popular = () => (LANG === 'en' ? HC.en.popular : HC.popular);
   /* slug може бути «стаття#розділ» — у посилання йде «#стаття--розділ» (як у словнику й глосарії) */
   const popHref = (p) => p.section ? `#${p.slug}--${p.section}` : moreHref(p.slug);
@@ -424,7 +425,7 @@
         <ol class="qs-mini">${qs.map((l, i) => `<li class="${isRead(l.slug) ? 'done' : ''}"><a href="#${l.slug}"${S.BY[l.slug].uaOnly ? ' lang="uk"' : ''}><span class="qs-num">${isRead(l.slug) ? SV.check : String(i + 1).padStart(2, '0')}</span><span>${esc(S.BY[l.slug].title)}</span>${l.demo ? `<span class="badge">${SV.play}${T('demo')}</span>` : '<span></span>'}</a></li>`).join('')}</ol></div></section>
       <section class="sec"><div class="sec-head"><h2>${T('sections')}</h2></div><div class="cat-list">${S.cats.map(c => {
         const arts = S.order.filter(a => a.cat === c.id), r = arts.filter(a => isRead(a.slug)).length;
-        return `<a class="cat-row" href="#cat-${c.id}"><span class="ci">${SV[c.icon]}</span><span class="cr-main"><b>${esc(c.title)}</b><span>${esc(c.desc)}</span></span><span class="cmeta"><span>${c.code}</span><span>${arts.length} ${T('articles')}</span>${r ? `<span>${T('readOf', { a: r, b: arts.length })}</span>` : ''}${c.uaOnly ? `<span class="badge">${T('uaOnlyBadge')}</span>` : ''}</span>${SV.chevR}</a>`;
+        return `<a class="cat-row" href="#cat-${c.id}"><span class="ci">${SV[c.icon]}</span><span class="cr-main"><b>${esc(c.title)}</b><span>${esc(c.desc)}</span></span><span class="cmeta"><span>${c.code}</span><span>${arts.length} ${plArticles(arts.length)}</span>${r ? `<span>${T('readOf', { a: r, b: arts.length })}</span>` : ''}${c.uaOnly ? `<span class="badge">${T('uaOnlyBadge')}</span>` : ''}</span>${SV.chevR}</a>`;
       }).join('')}</div></section>
       ${demos.length ? `<section class="sec"><div class="sec-head"><h2>${T('tryDemo')}</h2><a href="#demos">${T('allDemos')} (${demos.length}) →</a></div><div class="demo-list demo-home">${demos.slice(0, 4).map(id => demoCard(id)).join('')}</div></section>` : ''}
       <section class="sec"><div class="sec-head"><h2>${T('toolsTitle')}</h2></div><div class="refs">
@@ -783,7 +784,7 @@
     modals.push(m);
     bg.addEventListener('mousedown', (e) => { if (e.target === bg && opts.closeOnBg !== false) closeModal(m); });
     document.body.style.overflow = 'hidden';
-    const f = $(opts.focus || '[data-close]', el) || el; setTimeout(() => f.focus(), 0);
+    setTimeout(() => { const f = $(opts.focus || '[data-close]', el) || $('[data-close]', el) || el; f.focus(); }, 0);
     return m;
   }
   function closeModal(m, silent) {
