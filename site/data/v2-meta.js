@@ -27,20 +27,20 @@ HC.meta = {
 };
 
 HC.categories = [
-  { id: 'start', code: 'EXA-01', title: 'Початок роботи', icon: 'compass', desc: 'Вхід, робоча область, меню, перше редагування тексту й фото, перевірка на смартфоні.' },
-  { id: 'structure', code: 'EXA-02', title: 'Структура сайту', icon: 'tree', desc: '«Структура сайту», «Мапа сайту», створення, порядок і видалення сторінок.' },
-  { id: 'pages', code: 'EXA-03', title: 'Керування сторінками', icon: 'sliders', desc: 'Назва, аліас, активність, місця показу в меню, шаблон.' },
-  { id: 'builder', code: 'EXA-04', title: 'Конструктор сторінок', icon: 'blocks', desc: 'Зони, бібліотека «Модулі», блоки, тексти, фото, порядок, анонси.' },
-  { id: 'grid', code: 'EXA-05', title: 'Сітка, відступи й адаптивність', icon: 'sliders', desc: 'Сітка, мітка блока, відступи «Авто / Вручну», Desktop і Mobile.' },
-  { id: 'snapshots', code: 'EXA-06', title: 'Снапшоти', icon: 'blocks', desc: 'Збереження блоків і зон для повторного використання.' },
-  { id: 'languages', code: 'EXA-07', title: 'Мови й переклад', icon: 'compass', desc: 'Мовні версії, нова мова, автоматичний переклад.' },
-  { id: 'media', code: 'EXA-08', title: 'Тексти й медіа', icon: 'sliders', desc: 'Фотобанк, ALT, відеобанк, тексти інтерфейсу.' },
-  { id: 'seo', code: 'EXA-09', title: 'Адреси й редиректи', icon: 'tree', desc: 'Аліас сторінки, «Стандартний 301» і «Канонічний URL».' },
-  { id: 'databases', code: 'EXA-10', title: 'Бази даних', icon: 'tree', desc: 'Бази, поля, картки, прив’язка до розділів, теги.' },
-  { id: 'users', code: 'EXA-11', title: 'Користувачі, ролі й налаштування', icon: 'sliders', desc: 'Користувачі, відмінності ролей, налаштування проєкту.' },
-  { id: 'publish', code: 'EXA-12', title: 'Перевірка й публікація', icon: 'compass', desc: 'Коли зміни бачать відвідувачі, «Відображати приховане», чек-лист.' },
-  { id: 'tips', code: 'EXA-13', title: 'Поради й рекомендації', icon: 'compass', desc: 'Розміри й вага фото, SEO, як писати тексти для сайту.' },
-  { id: 'faq', code: 'EXA-14', title: 'Питання й словник', icon: 'compass', desc: 'Відповіді на часті питання і терміни простими словами.' }
+  { id: 'start', code: 'EXA-01', title: 'Початок роботи', icon: 'c_start', desc: 'Вхід, робоча область, меню, перше редагування тексту й фото, перевірка на смартфоні.' },
+  { id: 'structure', code: 'EXA-02', title: 'Структура сайту', icon: 'c_structure', desc: '«Структура сайту», «Мапа сайту», створення, порядок і видалення сторінок.' },
+  { id: 'pages', code: 'EXA-03', title: 'Керування сторінками', icon: 'c_pages', desc: 'Назва, аліас, активність, місця показу в меню, шаблон.' },
+  { id: 'builder', code: 'EXA-04', title: 'Конструктор сторінок', icon: 'c_builder', desc: 'Зони, бібліотека «Модулі», блоки, тексти, фото, порядок, анонси.' },
+  { id: 'grid', code: 'EXA-05', title: 'Сітка, відступи й адаптивність', icon: 'c_grid', desc: 'Сітка, мітка блока, відступи «Авто / Вручну», Desktop і Mobile.' },
+  { id: 'snapshots', code: 'EXA-06', title: 'Снапшоти', icon: 'c_snapshots', desc: 'Збереження блоків і зон для повторного використання.' },
+  { id: 'languages', code: 'EXA-07', title: 'Мови й переклад', icon: 'c_languages', desc: 'Мовні версії, нова мова, автоматичний переклад.' },
+  { id: 'media', code: 'EXA-08', title: 'Тексти й медіа', icon: 'c_media', desc: 'Фотобанк, ALT, відеобанк, тексти інтерфейсу.' },
+  { id: 'seo', code: 'EXA-09', title: 'Адреси й редиректи', icon: 'c_seo', desc: 'Аліас сторінки, «Стандартний 301» і «Канонічний URL».' },
+  { id: 'databases', code: 'EXA-10', title: 'Бази даних', icon: 'c_databases', desc: 'Бази, поля, картки, прив’язка до розділів, теги.' },
+  { id: 'users', code: 'EXA-11', title: 'Користувачі, ролі й налаштування', icon: 'c_users', desc: 'Користувачі, відмінності ролей, налаштування проєкту.' },
+  { id: 'publish', code: 'EXA-12', title: 'Перевірка й публікація', icon: 'c_publish', desc: 'Коли зміни бачать відвідувачі, «Відображати приховане», чек-лист.' },
+  { id: 'tips', code: 'EXA-13', title: 'Поради й рекомендації', icon: 'c_tips', desc: 'Розміри й вага фото, SEO, як писати тексти для сайту.' },
+  { id: 'faq', code: 'EXA-14', title: 'Питання й словник', icon: 'c_faq', desc: 'Відповіді на часті питання і терміни простими словами.' }
 ];
 
 HC.quickstart = {
@@ -90,7 +90,7 @@ HC.aliases = {
   'task-news': 'db-cards', 'task-service-page': 'create-page', 'task-update-text': 'edit-text', 'task-rename-page': 'page-urls', 'task-reuse-block': 'snapshots',
   'top-panel': 'menus', 'left-panel': 'workspace', 'grid-hidden': 'publish-model--hidden-content', 'profile-language': 'menus', 'faq-start': 'faq',
   'site-structure-basics': 'structure-overview', 'faq-structure': 'faq',
-  'add-microblock': 'add-block', 'edit-button': 'modules-library', 'block-actions': 'block-select', 'two-columns': 'create-zone', 'spacing-basics': 'spacing', 'faq-builder': 'faq',
+  'add-microblock': 'add-block', 'block-actions': 'block-select', 'two-columns': 'create-zone', 'spacing-basics': 'spacing', 'faq-builder': 'faq',
   'spacing-concepts': 'spacing', 'grid-page': 'grid', 'spacing-boundaries': 'spacing', 'spacing-vertical': 'spacing', 'spacing-offset': 'spacing', 'spacing-auto-manual': 'spacing', 'spacing-zone-or-block': 'spacing', 'spacing-two-columns': 'spacing', 'spacing-desktop-mobile': 'mobile-spacing', 'spacing-howto': 'spacing', 'spacing-global': 'spacing-settings', 'spacing-check': 'spacing', 'faq-spacing': 'faq',
   'media-where': 'photobank', 'photobank-upload': 'photobank', 'photobank-describe': 'photo-details', 'media-on-page': 'block-images', 'videobank-edit': 'videobank', 'faq-media': 'faq',
   'db-what': 'databases', 'db-list': 'databases', 'db-create': 'databases', 'db-link-section': 'db-sections', 'db-add-element': 'db-cards', 'db-element-page': 'db-cards', 'db-tags': 'tags', 'faq-db': 'faq'

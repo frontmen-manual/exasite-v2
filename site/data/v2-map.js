@@ -22,6 +22,7 @@ HC.sourceMap = [
   ['EXA-04', 'EXA-04 v2.0 · тема 05', 'block-select', '', ''],
   ['EXA-04', 'EXA-04 v2.0 · тема 06', 'text-editing', '', ''],
   ['EXA-04', 'EXA-04 v2.0 · тема 07', 'block-images', '', ''],
+  ['EXA-04', 'EXA-04 v2.0 · кнопка', 'edit-button', '', ''],
   ['EXA-04', 'EXA-04 v2.0 · тема 08', 'block-order', '', ''],
   ['EXA-04', 'EXA-04 v2.0 · тема 09', 'announce-blocks', '', ''],
   ['EXA-05', 'EXA-05 v2.0 · тема 01', 'grid', '', ''],

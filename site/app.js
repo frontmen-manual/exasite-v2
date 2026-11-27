@@ -9,6 +9,20 @@
   const svg = (vb, d) => `<svg viewBox="${vb}" aria-hidden="true">${d}</svg>`;
   const st = 'stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"';
   const SV = {
+    c_start: svg('0 0 20 20', `<circle cx="10" cy="10" r="7.2" ${st}/><path d="M8.4 7.2l4.4 2.8-4.4 2.8z" ${st}/>`),
+    c_structure: svg('0 0 20 20', `<rect x="7.5" y="2.5" width="5" height="4" rx="1" ${st}/><rect x="2.5" y="13.5" width="5" height="4" rx="1" ${st}/><rect x="12.5" y="13.5" width="5" height="4" rx="1" ${st}/><path d="M10 6.5v3.5M5 13.5V10h10v3.5" ${st}/>`),
+    c_pages: svg('0 0 20 20', `<path d="M5 2.5h6.5L15 6v11.5H5z" ${st}/><path d="M11.5 2.5V6H15M7.5 10h5M7.5 13h5" ${st}/>`),
+    c_builder: svg('0 0 20 20', `<rect x="3" y="3" width="14" height="5" rx="1.2" ${st}/><rect x="3" y="11" width="6" height="6" rx="1.2" ${st}/><rect x="11" y="11" width="6" height="6" rx="1.2" ${st}/>`),
+    c_grid: svg('0 0 20 20', `<rect x="2.5" y="4" width="15" height="12" rx="1.5" ${st}/><path d="M7.5 4v12M12.5 4v12" ${st}/>`),
+    c_snapshots: svg('0 0 20 20', `<path d="M3 6.5h3l1.4-2h5.2l1.4 2h3v9.5H3z" ${st}/><circle cx="10" cy="11" r="2.8" ${st}/>`),
+    c_languages: svg('0 0 20 20', `<circle cx="10" cy="10" r="7.2" ${st}/><path d="M2.8 10h14.4M10 2.8c2 2 2.9 4.5 2.9 7.2s-.9 5.2-2.9 7.2c-2-2-2.9-4.5-2.9-7.2s.9-5.2 2.9-7.2z" ${st}/>`),
+    c_media: svg('0 0 20 20', `<rect x="2.5" y="3.5" width="15" height="13" rx="1.5" ${st}/><circle cx="7" cy="8" r="1.4" ${st}/><path d="M2.5 14l4.5-4 3.5 3 2.5-2 4.5 3.5" ${st}/>`),
+    c_seo: svg('0 0 20 20', `<path d="M8.5 11.5a3 3 0 004.2 0l2.6-2.6a3 3 0 00-4.2-4.2l-1 1" ${st}/><path d="M11.5 8.5a3 3 0 00-4.2 0l-2.6 2.6a3 3 0 004.2 4.2l1-1" ${st}/>`),
+    c_databases: svg('0 0 20 20', `<ellipse cx="10" cy="5" rx="6" ry="2.3" ${st}/><path d="M4 5v10c0 1.3 2.7 2.3 6 2.3s6-1 6-2.3V5M4 10c0 1.3 2.7 2.3 6 2.3s6-1 6-2.3" ${st}/>`),
+    c_users: svg('0 0 20 20', `<circle cx="7.5" cy="7" r="2.8" ${st}/><path d="M2.5 16.5c.5-2.8 2.5-4.3 5-4.3s4.5 1.5 5 4.3" ${st}/><path d="M13 4.6a2.6 2.6 0 010 5M14.5 12.4c1.6.5 2.7 1.8 3 4.1" ${st}/>`),
+    c_publish: svg('0 0 20 20', `<path d="M1.8 10S4.8 4.5 10 4.5 18.2 10 18.2 10 15.2 15.5 10 15.5 1.8 10 1.8 10z" ${st}/><circle cx="10" cy="10" r="2.6" ${st}/>`),
+    c_tips: svg('0 0 20 20', `<path d="M7.2 13.2C5.6 12.1 4.6 10.4 4.6 8.5a5.4 5.4 0 0110.8 0c0 1.9-1 3.6-2.6 4.7v1.8H7.2z" ${st}/><path d="M7.8 17.5h4.4" ${st}/>`),
+    c_faq: svg('0 0 20 20', `<circle cx="10" cy="10" r="7.2" ${st}/><path d="M7.8 7.8a2.3 2.3 0 114 1.5c-.9.8-1.8 1.2-1.8 2.5" ${st}/><path d="M10 14.2v.1" ${st}/>`),
     search: I.search, x: I.x, check: I.check, chevR: I.chevR, chev: I.chev,
     menu: svg('0 0 20 20', `<path d="M3 6h14M3 10h14M3 14h14" ${st}/>`),
     zoom: svg('0 0 16 16', '<circle cx="7" cy="7" r="4.5" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M10.5 10.5L14 14M5 7h4M7 5v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>'),
