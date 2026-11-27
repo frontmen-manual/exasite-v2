@@ -15,12 +15,12 @@ HC.en.categories = [
   { id: 'databases', code: 'EXA-10', title: 'Databases', icon: 'tree', desc: 'Databases, fields, cards, section links, tags.' },
   { id: 'users', code: 'EXA-11', title: 'Users, roles & settings', icon: 'sliders', desc: 'Users, role differences, project settings.' },
   { id: 'publish', code: 'EXA-12', title: 'Checking & publishing', icon: 'compass', desc: 'What visitors see, Show hidden, checklist.' },
-  { id: 'tasks', code: 'EXA-13', title: 'Practical workflows', icon: 'blocks', desc: 'Ready scenarios: news, service page, changing a URL.' },
+  { id: 'tips', code: 'EXA-13', title: 'Tips and recommendations', icon: 'compass', desc: 'Image sizes and weight, SEO, writing for the web.' },
   { id: 'faq', code: 'EXA-14', title: 'FAQ & glossary', icon: 'compass', desc: 'Answers to common questions and terms.' }
 ];
 HC.en.quickstart = {
   title: 'Quick start',
-  lead: 'Eight short first-level lessons (currently in Ukrainian). After them you can find a page, change text or a photo and check the result.',
+  lead: 'Eight short lessons for everyday updates (currently in Ukrainian). After them you can find a page, change text or a photo and check the result.',
   notes: {
     'welcome': 'What the platform can do', 'platform-basics': 'Page → zone → block → element', 'login': 'Signing in',
     'workspace': 'Where the panels and buttons are', 'open-page': 'How to get to a page', 'edit-text': 'How to change text — saved automatically',
@@ -32,8 +32,8 @@ HC.en.popular = [
   { slug: 'edit-text', title: 'Change text or a heading', icon: 'text' },
   { slug: 'replace-image', title: 'Replace an image', icon: 'image' },
   { slug: 'create-page', title: 'Create a new page', icon: 'newpage' },
-  { slug: 'page-activity', title: 'Make a page visible on the site', icon: 'eye' },
+  { slug: 'page-settings#page-activity', title: 'Make a page visible on the site', icon: 'eye' },
   { slug: 'add-block', title: 'Add a block to a page', icon: 'blocks' },
-  { slug: 'task-news', title: 'Publish a news item', icon: 'newpage' },
-  { slug: 'redirects', title: 'Add a redirect', icon: 'link' }
+  { slug: 'photo-guide', title: 'Which image sizes to upload', icon: 'image' },
+  { slug: 'page-urls#redirects', title: 'Add a redirect', icon: 'link' }
 ];

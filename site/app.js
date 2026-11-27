@@ -373,7 +373,7 @@
   });
   const lvlLabel = (n) => T('lvl' + n);
   function badges(a) {
-    return `<span class="badge lvl${a.level}">${lvlLabel(a.level).split(' · ')[0]}</span>${S.CAT[a.cat].draft ? `<span class="badge draft">${T('draft')}</span>` : ''}${a.uaOnly ? `<span class="badge">${T('uaOnlyBadge')}</span>` : ''}${a.demo ? `<span class="badge">${SV.play}${T('demo')}</span>` : ''}${isRead(a.slug) ? `<span class="badge read">${SV.check}${T('read')}</span>` : ''}`;
+    return `${S.CAT[a.cat].draft ? `<span class="badge draft">${T('draft')}</span>` : ''}${a.uaOnly ? `<span class="badge">${T('uaOnlyBadge')}</span>` : ''}${a.demo ? `<span class="badge">${SV.play}${T('demo')}</span>` : ''}${isRead(a.slug) ? `<span class="badge read">${SV.check}${T('read')}</span>` : ''}`;
   }
   function crumbs(list) {
     return `<nav class="crumbs" aria-label="${LANG === 'en' ? 'Breadcrumbs' : 'Хлібні крихти'}">${list.map((c, i) => (i ? '<span aria-hidden="true">/</span>' : '') + (c[1] ? `<a href="#${c[1]}">${esc(c[0])}</a>` : `<span aria-current="page">${esc(c[0])}</span>`)).join('')}</nav>`;
@@ -400,11 +400,11 @@
         <div class="progress-row"><div class="progress" role="progressbar" aria-label="${T('qsProgress')}" aria-valuemin="0" aria-valuemax="${qs.length}" aria-valuenow="${done}"><i style="width:${done / qs.length * 100}%"></i></div><span>${done} / ${qs.length}</span></div>
         <a class="btn primary" href="#${(qs.find(l => !isRead(l.slug)) || qs[0]).slug}">${done ? (done === qs.length ? T('repeatLearning') : T('continueLearning')) : T('startLearning')} ${SV.arrow}</a> <a class="btn ghost" href="#start">${T('allLessons')}</a></div>
         <ol class="qs-mini">${qs.map((l, i) => `<li class="${isRead(l.slug) ? 'done' : ''}"><a href="#${l.slug}"${S.BY[l.slug].uaOnly ? ' lang="uk"' : ''}><span class="qs-num">${isRead(l.slug) ? SV.check : String(i + 1).padStart(2, '0')}</span><span>${esc(S.BY[l.slug].title)}</span>${l.demo ? `<span class="badge">${SV.play}${T('demo')}</span>` : '<span></span>'}</a></li>`).join('')}</ol></div></section>
-      <section class="sec"><div class="sec-head"><h2>${T('sections')}</h2></div><div class="cats">${S.cats.map(c => {
+      <section class="sec"><div class="sec-head"><h2>${T('sections')}</h2></div><div class="cat-list">${S.cats.map(c => {
         const arts = S.order.filter(a => a.cat === c.id), r = arts.filter(a => isRead(a.slug)).length;
-        return `<a class="cat-card" href="#cat-${c.id}"><span class="ci">${SV[c.icon]}</span><h3>${esc(c.title)}</h3><p>${esc(c.desc)}</p><span class="cmeta"><span>${c.code}</span><span>${arts.length} ${T('articles')}</span>${r ? `<span>${T('readOf', { a: r, b: arts.length })}</span>` : ''}${c.draft ? `<span class="badge draft">${T('draft')}</span>` : ''}${c.uaOnly ? `<span class="badge">${T('uaOnlyBadge')}</span>` : ''}</span></a>`;
+        return `<a class="cat-row" href="#cat-${c.id}"><span class="ci">${SV[c.icon]}</span><span class="cr-main"><b>${esc(c.title)}</b><span>${esc(c.desc)}</span></span><span class="cmeta"><span>${c.code}</span><span>${arts.length} ${T('articles')}</span>${r ? `<span>${T('readOf', { a: r, b: arts.length })}</span>` : ''}${c.uaOnly ? `<span class="badge">${T('uaOnlyBadge')}</span>` : ''}</span>${SV.chevR}</a>`;
       }).join('')}</div></section>
-      ${demos.length ? `<section class="sec"><div class="sec-head"><h2>${T('tryDemo')}</h2><a href="#demos">${T('allDemos')} (${demos.length}) →</a></div><div class="demo-list">${demos.slice(0, 3).map(id => demoCard(id)).join('')}</div></section>` : ''}
+      ${demos.length ? `<section class="sec"><div class="sec-head"><h2>${T('tryDemo')}</h2><a href="#demos">${T('allDemos')} (${demos.length}) →</a></div><div class="demo-list demo-home">${demos.slice(0, 4).map(id => demoCard(id)).join('')}</div></section>` : ''}
       <section class="sec"><div class="sec-head"><h2>${T('toolsTitle')}</h2></div><div class="refs">
         <a class="ref-card" href="#glossary"><span class="ci">${SV.book}</span><span><b>${T('glossary')}</b><span>${T('glossaryLead')}</span></span>${SV.chevR}</a>
         <a class="ref-card" href="#icons"><span class="ci">${SV.shapes}</span><span><b>${T('icons')}</b><span>${T('iconsLead')}</span></span>${SV.chevR}</a></div></section>
@@ -614,7 +614,8 @@
     TL = (k) => T(k);
     const prev = S.order[a.idx - 1], next = S.order[a.idx + 1];
     const dm = a.demo && HC.demos[a.demo] && demoMeta(a.demo);
-    const demoBox = dm ? `<div class="demo-launch" style="margin-bottom:26px"><div><b>${T('tryInDemo')}</b><span>${esc(dm.title)} · ${dm.D.steps.length - 1} ${T('steps')} · ${T('noRealData')}</span></div><button type="button" class="btn primary" data-demo="${a.demo}">${SV.play}${T('start')}</button></div>` : '';
+    const demoIds = Object.keys(HC.demos || {}).filter(id => HC.demos[id].article === slug);
+    const demoBox = demoIds.map(id => { const m = demoMeta(id); return `<div class="demo-launch" style="margin-bottom:14px"><div><b>${T('tryInDemo')}</b><span>${esc(m.title)} · ${m.D.steps.length - 1} ${T('steps')} · ${T('noRealData')}</span></div><button type="button" class="btn primary" data-demo="${id}">${SV.play}${T('start')}</button></div>`; }).join('') + (demoIds.length ? '<div style="height:12px"></div>' : '');
     const tocHtml = tocItems.map(t => `<a href="#${slug}--${t.id}" data-toc="${t.id}" class="${t.lvl === 'h3' ? 'sub' : ''}">${esc(t.text)}</a>`).join('');
     const L = al !== LANG ? ' lang="uk"' : '';
     app.innerHTML = `<div class="wrap layout">${sidebar(slug)}<main id="main"><div class="art-grid"><article class="art">
@@ -627,9 +628,8 @@
       ${demoBox}
       <div class="prose"${L}>${body}</div>
       <div class="art-end">
-        <div class="read-row"><p>${isRead(slug) ? T('readDone') : T('readQ')}</p><button type="button" class="btn${isRead(slug) ? ' is-read' : ''}" id="read-btn" aria-pressed="${isRead(slug)}">${isRead(slug) ? SV.check + T('read') : T('markRead')}</button></div>
         ${a.related && a.related.length ? `<section class="related" aria-labelledby="rel-h"><h2 id="rel-h">${T('related')}</h2><ul>${a.related.filter(r => S.BY[r]).map(r => `<li><a href="#${r}"${S.BY[r].uaOnly ? ' lang="uk"' : ''}><small>${esc(S.CAT[S.BY[r].cat].title)}</small>${esc(S.BY[r].title)}</a></li>`).join('')}</ul></section>` : ''}
-        <nav class="pn" aria-label="${T('prevNext')}">${prev ? `<a class="prev" href="#${prev.slug}"><small>${T('prev')}</small><b${prev.uaOnly ? ' lang="uk"' : ''}>${esc(prev.title)}</b></a>` : ''}${next ? `<a class="next" href="#${next.slug}"><small>${T('next')}</small><b${next.uaOnly ? ' lang="uk"' : ''}>${esc(next.title)}</b></a>` : ''}</nav>
+        <nav class="pn" aria-label="${T('prevNext')}">${prev ? `<a class="prev" href="#${prev.slug}"><span class="pn-ar">${SV.left}</span><small>${T('prev')}</small><b${prev.uaOnly ? ' lang="uk"' : ''}>${esc(prev.title)}</b></a>` : ''}${next ? `<a class="next" href="#${next.slug}"><span class="pn-ar">${SV.arrow}</span><small>${T('next')}</small><b${next.uaOnly ? ' lang="uk"' : ''}>${esc(next.title)}</b></a>` : ''}</nav>
         ${supportCard(true)}
       </div></article>
       <aside class="toc-side" aria-label="${T('articleToc')}">${tocItems.length ? `<div class="eyebrow">${T('inArticle')}</div><nav class="toc"${L}>${tocHtml}</nav>` : ''}${dm ? `<div class="toc-demo"><button type="button" class="btn" data-demo="${a.demo}" style="width:100%">${SV.play}${T('dpDemo')}</button></div>` : ''}</aside>
@@ -637,11 +637,6 @@
     termify($('.prose', app), a, al);
     bindDemoButtons();
     $$('[data-fig]').forEach(b => b.addEventListener('click', () => openZoom(+b.dataset.fig, b)));
-    $('#read-btn').addEventListener('click', () => {
-      P.read[slug] = !P.read[slug]; if (!P.read[slug]) delete P.read[slug]; save();
-      const y = scrollY; viewArticle(slug); scrollTo(0, y); $('#read-btn').focus();
-      announce(P.read[slug] ? T('markedRead') : T('unmarkedRead'));
-    });
     $$('[data-check]').forEach(cb => cb.addEventListener('change', () => {
       const s = new Set(P.checks[slug] || []); const i = +cb.dataset.check;
       cb.checked ? s.add(i) : s.delete(i); P.checks[slug] = Array.from(s); save();

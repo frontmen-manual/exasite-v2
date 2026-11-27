@@ -97,7 +97,7 @@ HC.articles.push(
     ] },
     { t: 'callout', kind: 'important', html: 'Не змінюйте ці значення без потреби: вони змінять відступи на всіх сторінках, де блоки стоять у режимі «Авто».' }
   ],
-  related: ['spacing', 'settings']
+  related: ['spacing', 'users-roles']
 }
 
 );

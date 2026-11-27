@@ -9,7 +9,7 @@ HC.iconGroups = [
       { glyph: 'monitor', uk: ['Монітор (Desktop)', 'Вигляд сторінки для комп’ютера. Також вибирає, для якого вигляду ви налаштовуєте відступи.', 'desktop-mobile'], en: ['Monitor (Desktop)', 'Desktop view of the page.', 'desktop-mobile'] },
       { glyph: 'phone', uk: ['Смартфон (Mobile)', 'Вигляд для смартфона, 430 px.', 'desktop-mobile'], en: ['Phone (Mobile)', 'Smartphone view, 430 px.', 'desktop-mobile'] },
       { glyph: 'toggle', uk: ['Сітка', 'Показує колонки сітки 1…24. Відвідувачі сітку не бачать.', 'grid'], en: ['Grid', 'Shows grid columns 1…24.', 'grid'] },
-      { glyph: 'toggle', uk: ['Відображати приховане', 'Показує вимкнені блоки блідими. Увімкнено за замовчуванням. Нічого не публікує.', 'hidden-content'], en: ['Show hidden', 'Shows disabled blocks faded.', 'hidden-content'] }
+      { glyph: 'toggle', uk: ['Відображати приховане', 'Показує вимкнені блоки блідими. Увімкнено за замовчуванням. Нічого не публікує.', 'publish-model#hidden-content'], en: ['Show hidden', 'Shows disabled blocks faded.', 'publish-model#hidden-content'] }
     ] },
   { id: 'preview', crop: 'preview', full: 'EXA-01_S09', more: 'visitor-preview',
     uk: { title: 'Перегляд для відвідувача', where: 'Праворуч унизу робочої області' },
@@ -23,7 +23,7 @@ HC.iconGroups = [
     items: [
       { glyph: 'drag', uk: ['Перетягнути, щоб змінити порядок', 'Затисніть і перетягніть сторінку.', 'page-order-delete'], en: ['Drag to reorder', 'Hold and drag the page.', 'page-order-delete'] },
       { glyph: 'plus', uk: ['Додати підрозділ', 'Створює дочірню сторінку (вікно «Створення розділу»).', 'create-page'], en: ['Add subsection', 'Creates a child page.', 'create-page'] },
-      { glyph: 'eye', uk: ['Око', 'Вмикає або вимикає сторінку в цій мові.', 'page-activity'], en: ['Eye', 'Turns the page on or off in this language.', 'page-activity'] },
+      { glyph: 'eye', uk: ['Око', 'Вмикає або вимикає сторінку в цій мові.', 'page-settings#page-activity'], en: ['Eye', 'Turns the page on or off in this language.', 'page-settings#page-activity'] },
       { glyph: 'pencil', uk: ['Редагування сторінки', 'Форма налаштувань сторінки.', 'page-settings'], en: ['Edit page', 'Page settings form.', 'page-settings'] },
       { glyph: 'clip', uk: ['З’єднання з базою даних', 'Прив’язує базу даних до сторінки.', 'db-sections'], en: ['Database connection', 'Links a database to the page.', 'db-sections'] },
       { glyph: 'trash', uk: ['Видалити', 'Видаляє сторінку.', 'page-order-delete'], en: ['Delete', 'Deletes the page.', 'page-order-delete'] }

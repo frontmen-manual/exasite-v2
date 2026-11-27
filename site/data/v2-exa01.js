@@ -247,7 +247,7 @@ HC.articles.push(
     ] },
     { t: 'callout', kind: 'note', html: 'Цей вигляд відкривається лише для вас, поки ви увійшли на платформу. Чи бачать сторінку всі відвідувачі, залежить від її активності (EXA-03, EXA-12).' }
   ],
-  related: ['publish-check', 'page-activity']
+  related: ['publish-model', 'page-settings']
 }
 
 );
