@@ -330,7 +330,7 @@
     $('.hdr-search', h).appendChild(searchUI({ id: 'hdr', kbd: true }));
     $('.menu-btn', h).addEventListener('click', (e) => openDrawer(e.currentTarget));
     $('#skip').textContent = T('skip');
-    $('#ftr').innerHTML = `<div class="wrap ftr-in"><span>Exasite · ${T('helpCenter').toLowerCase()} (${LANG === 'en' ? 'prototype' : 'прототип'}). ${LANG === 'en' ? 'Content: EXA-01 EN v1.9, EXA-02 EN v1.1, EXA-03 EN v1.1, EXA-04 EN v1.0 (under review).' : 'Контент: EXA-01 v1.9, EXA-02 v1.1, EXA-03 v1.1, EXA-04 v1.0.'}</span>
+    $('#ftr').innerHTML = `<div class="wrap ftr-in"><span>Exasite · ${T('helpCenter').toLowerCase()} ${LANG === 'en' ? `Content: Exasite guide EXA-01…EXA-14, Ukrainian v2.0 (interface as of ${HC.meta.updated}); English version in progress.` : `Зміст: інструкція Exasite EXA-01…EXA-14, UA v2.0 (інтерфейс станом на ${HC.meta.updated}).`}</span>
       <span><a href="#glossary">${T('glossary')}</a> · <a href="#icons">${T('icons')}</a> · <a href="#map">${T('map')}</a> · <a href="#start">${T('resetProgress')}</a></span></div>`;
   }
   const langSwitch = () => `<div class="lang-sw" role="group" aria-label="${T('lang')}"><button type="button" data-lang="uk" lang="uk" aria-pressed="${LANG === 'uk'}" aria-label="Українська">UA</button><button type="button" data-lang="en" lang="en" aria-pressed="${LANG === 'en'}" aria-label="English">EN</button></div>`;
@@ -533,7 +533,7 @@
         const fi = figList.length; figList.push({ img: full, cap: t.title + ' — ' + t.where });
         return `<section class="ic-grp" id="icons--${g.id}" aria-labelledby="ich-${g.id}"><h2 id="ich-${g.id}">${esc(t.title)}</h2>
           <p class="ic-where"><b>${T('whereOnScreen')}:</b> ${esc(t.where)}</p>
-          <div class="ic-body"><figure class="ic-crop"><button type="button" class="fig-btn" data-fig="${fi}" aria-label="${T('fullShot')}: ${esc(t.title)}"><img src="img/crops/${g.crop}.webp" alt="${esc(t.title)}" loading="lazy"><span class="zoom">${SV.zoom}</span></button><figcaption>${T('fragNote')} · ${g.full}${LANG === 'en' && full === g.full ? '_UI-UA' : ''}</figcaption></figure>
+          <div class="ic-body"><figure class="ic-crop"><button type="button" class="fig-btn" data-fig="${fi}" aria-label="${T('fullShot')}: ${esc(t.title)}">${HC.iconArt && HC.iconArt[g.id] ? HC.iconArt[g.id]() : `<img src="img/crops/${g.crop}.webp" alt="${esc(t.title)}" loading="lazy">`}<span class="zoom">${SV.zoom}</span></button><figcaption>${T('fragNote')} · ${g.full}${LANG === 'en' && full === g.full ? '_UI-UA' : ''}</figcaption></figure>
           <div class="tbl-wrap"><table class="icons"><thead><tr><th scope="col">${T('iconCol')}</th><th scope="col">${T('meaning')}</th></tr></thead><tbody>
           ${g.items.map(it => { const v = it[LANG] || it.uk, sl = v[2].split('#')[0], ta = S.BY[sl];
             return `<tr><td class="ic-g">${it.glyph ? `<span class="ticon big">${GLYPH[it.glyph] || ''}</span>` : `<code>${esc(it.text)}</code>`}</td><td><b>${esc(v[0])}</b><br>${esc(v[1])}${ta ? ` <a href="${moreHref(v[2])}"${ta.uaOnly ? ' lang="uk"' : ''}>${T('more')}</a>` : ''}</td></tr>`; }).join('')}

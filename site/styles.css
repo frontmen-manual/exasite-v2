@@ -742,6 +742,7 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
 .ic-body { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 24px; align-items: start; }
 .ic-crop { margin: 0; }
 .ic-crop .fig-btn { display: block; position: relative; width: 100%; border: 1px solid var(--line-2); border-radius: 12px; overflow: hidden; background: #f1f1f1; padding: 0; cursor: zoom-in; }
+.ic-crop .ic-art { display: block; width: 100%; height: auto; max-height: 340px; }
 .ic-crop img { display: block; width: 100%; height: auto; max-height: 340px; object-fit: contain; }
 .ic-crop figcaption { font-size: 13px; color: var(--muted); margin-top: 8px; }
 .ic-g { width: 76px; text-align: center; }
@@ -814,3 +815,8 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
 .support.compact .sup-acts { grid-column: 2; justify-content: flex-start; }
 @media (max-width: 760px) { .support.compact { grid-template-columns: 44px minmax(0, 1fr); } .support.compact .sup-acts { grid-column: 1 / -1; } }
 @media (max-width: 720px) { .dp-actions .btn { white-space: nowrap; flex: 1 1 40%; padding: 0 12px; } }
+
+/* демонстрації на справжніх кадрах */
+.m-real { position: relative; width: 960px; height: 540px; margin-top: 10px; }
+.m-real img { display: block; width: 960px; height: 540px; }
+.m-real .m-realhot { position: absolute; border-radius: 6px; }
