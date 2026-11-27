@@ -841,6 +841,7 @@
     const D = HC.demos[id]; if (!D) return;
     const meta = demoMeta(id), en = meta.en;
     const total = D.steps.length - 1;
+    D.steps.forEach((st) => { const m = /img\/demo\/[^"]+?\.webp/.exec(st.render()); if (m) { const im = new Image(); im.src = m[0]; } }); /* кадри наперед — зміна без затримки */
     const tips = D.steps.map((s, i) => (s.final ? meta.result : (en && en.tips[i]) || s.tip));
     const uaDemo = LANG === 'en' && !en;
     HC.mockLang = LANG === 'en' && en ? 'en' : 'uk';
@@ -943,13 +944,14 @@
       if (!playing) return;
       if (D.steps[k].final) { playing = false; cursor.hidden = true; const pb = $('[data-play]', acts); if (pb) pb.remove(); return; }
       const rm = reduceMotion();
-      const read = Math.min(5600, 1800 + tips[k].length * 32);
+      /* темп «повільного відео»: коротке читання підказки, швидкий рух курсора, клік і одразу наступний кадр */
+      const read = Math.min(2400, 700 + tips[k].length * 12);
       timer = setTimeout(() => {
         cursor.classList.toggle('instant', rm); moveCursor();
         timer = setTimeout(() => {
           cursor.classList.add('click');
-          timer = setTimeout(() => { cursor.classList.remove('click'); if (playing) advance('[data-play]'); }, rm ? 200 : 420);
-        }, rm ? 100 : 950);
+          timer = setTimeout(() => { cursor.classList.remove('click'); if (playing) advance('[data-play]'); }, rm ? 150 : 260);
+        }, rm ? 80 : 520);
       }, read);
     };
     scaleEl.addEventListener('click', (e) => {

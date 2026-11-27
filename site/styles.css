@@ -792,11 +792,11 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
 .dp-tipnow b { display: block; font: 600 12.5px var(--font-body); letter-spacing: .06em; text-transform: uppercase; color: var(--accent-ink); }
 .dp-playing { display: block; color: var(--muted); font-size: 14px; margin-top: 4px; }
 .btn.is-playing { background: var(--ink); color: var(--bg); border-color: var(--ink); }
-.dp-cursor { position: absolute; left: 0; top: 0; z-index: 6; width: 26px; height: 26px; pointer-events: none; transform: translate(40%, 60%); transition: transform .9s cubic-bezier(.4, 0, .2, 1); filter: drop-shadow(0 2px 4px rgba(0,0,0,.3)); }
+.dp-cursor { position: absolute; left: 0; top: 0; z-index: 6; width: 26px; height: 26px; pointer-events: none; transform: translate(40%, 60%); transition: transform .5s cubic-bezier(.4, 0, .2, 1); filter: drop-shadow(0 2px 4px rgba(0,0,0,.3)); }
 .dp-cursor.instant { transition: none; }
 .dp-cursor svg { width: 26px; height: 26px; display: block; }
 .dp-cursor::after { content: ""; position: absolute; left: -10px; top: -10px; width: 26px; height: 26px; border-radius: 50%; border: 3px solid var(--accent); opacity: 0; transform: scale(.4); }
-.dp-cursor.click::after { animation: dpclick .42s ease-out; }
+.dp-cursor.click::after { animation: dpclick .26s ease-out; }
 @keyframes dpclick { 0% { opacity: .9; transform: scale(.4); } 100% { opacity: 0; transform: scale(1.6); } }
 @media (prefers-reduced-motion: reduce) { .dp-cursor { transition: none; } .dp-cursor.click::after { animation: none; } }
 /* На середніх і вузьких екранах тексти кроків показує список, тому підказка в нижній панелі дублюється лише на десктопі як бульбашка */
@@ -820,3 +820,8 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
 .m-real { position: relative; width: 960px; height: 540px; margin-top: 10px; }
 .m-real img { display: block; width: 960px; height: 540px; }
 .m-real .m-realhot { position: absolute; border-radius: 6px; }
+
+/* плавна зміна кадрів демонстрації (як у відео) */
+.m-real img { animation: dpframe .22s ease-out; }
+@keyframes dpframe { from { opacity: .35; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .m-real img { animation: none; } }
