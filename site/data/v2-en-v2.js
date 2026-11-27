@@ -13,7 +13,7 @@ HC.en.categories = [
   { id: 'media', code: 'EXA-08', title: 'Text & media', icon: 'c_media', desc: 'Photobank, ALT, Videobank, interface texts.' },
   { id: 'seo', code: 'EXA-09', title: 'URLs & redirects', icon: 'c_seo', desc: 'Page alias, standard 301 and canonical URL.' },
   { id: 'databases', code: 'EXA-10', title: 'Databases', icon: 'c_databases', desc: 'Databases, fields, cards, section links, tags.' },
-  { id: 'users', code: 'EXA-11', title: 'Users, roles & settings', icon: 'c_users', desc: 'Users, role differences, project settings.' },
+  { id: 'users', code: 'EXA-11', title: 'Users & settings', icon: 'c_users', desc: 'Platform users and project settings.' },
   { id: 'publish', code: 'EXA-12', title: 'Checking & publishing', icon: 'c_publish', desc: 'What visitors see, Show hidden, checklist.' },
   { id: 'tips', code: 'EXA-13', title: 'Tips and recommendations', icon: 'c_tips', desc: 'Image sizes and weight, SEO, writing for the web.' },
   { id: 'faq', code: 'EXA-14', title: 'FAQ & glossary', icon: 'c_faq', desc: 'Answers to common questions and terms.' }

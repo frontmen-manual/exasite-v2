@@ -60,6 +60,6 @@ HC.glossary = [
     uk: { term: 'Відображати приховане', match: 'Відображати приховане', def: 'Перемикач, що показує вимкнені блоки блідими в робочій області.' },
     en: { term: 'Show hidden', match: 'show hidden', def: 'Toggle that shows disabled blocks faded.' } },
   { id: 'role', more: 'users-roles',
-    uk: { term: 'Роль', match: 'рол(?:ь|і|лю|ей|ями)', def: 'Набір прав користувача: «Супер-адміністратор» або «Адміністратор».' },
+    uk: { term: 'Роль', match: 'рол(?:ь|і|лю|ей|ями)', def: 'Набір прав користувача на платформі, наприклад «Адміністратор».' },
     en: { term: 'Role', match: 'roles?', def: 'A set of user permissions.' } }
 ];

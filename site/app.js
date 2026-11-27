@@ -357,7 +357,7 @@
   const app = $('#app');
   function header() {
     const h = $('#hdr');
-    h.innerHTML = `<div class="wrap"><a class="brand" href="#home" aria-label="Exasite — ${T('helpCenter')}, ${T('home')}"><img src="img/logo.png" alt="Exasite" width="43" height="30"><span>${T('helpCenter')}</span></a>
+    h.innerHTML = `<div class="wrap"><a class="brand" href="#home" aria-label="Exasite — ${T('helpCenter')}, ${T('home')}"><img src="img/logo-full.svg" alt="Exasite" width="159" height="26"><span>${T('helpCenter')}</span></a>
       <nav class="hdr-nav" aria-label="${T('mainNav')}"><a href="#start" data-nav="start">${T('quickstart')}</a><a href="#cat-start" data-nav="cats">${T('instructions')}</a>${Object.keys(HC.demos).length ? `<a href="#demos" data-nav="demos">${T('demos')}</a>` : ''}</nav>
       <div class="hdr-search"></div>
       ${langSwitch()}
@@ -846,7 +846,7 @@
     const bg = document.createElement('div'); bg.className = 'drawer-bg';
     const d = document.createElement('div'); d.className = 'drawer'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-label', T('menu'));
     const cur = decodeURIComponent(location.hash.slice(1)).split('--')[0] || 'home';
-    d.innerHTML = `<div class="drawer-head"><a class="brand" href="#home"><img src="img/logo.png" alt="Exasite" width="43" height="30"><span>${T('helpCenter')}</span></a>${langSwitch()}<button type="button" class="icon-btn" data-close aria-label="${T('closeMenu')}">${SV.x}</button></div><div class="dsearch"></div>${sidebar(cur)}`;
+    d.innerHTML = `<div class="drawer-head"><a class="brand" href="#home"><img src="img/logo-full.svg" alt="Exasite" width="159" height="26"><span>${T('helpCenter')}</span></a>${langSwitch()}<button type="button" class="icon-btn" data-close aria-label="${T('closeMenu')}">${SV.x}</button></div><div class="dsearch"></div>${sidebar(cur)}`;
     $('.dsearch', d).appendChild(searchUI({ id: 'drawer' }));
     const close = (silent) => { bg.remove(); d.remove(); $$('[inert]').forEach(n => n.removeAttribute('inert')); document.body.style.overflow = ''; document.removeEventListener('keydown', key); if (!silent && opener && document.contains(opener)) opener.focus(); };
     const key = (e) => {
