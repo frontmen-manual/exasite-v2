@@ -68,6 +68,12 @@
   const LKEY = 'exasite-hc:lang';
   let LANG = 'uk';
   try { const l = localStorage.getItem(LKEY); if (l === 'en' || l === 'uk') LANG = l; } catch (e) { }
+  const DEMOS = () => (LANG === 'en' && HC.demosEn && Object.keys(HC.demosEn).length ? HC.demosEn : HC.demos);
+  /* EN-режим: підписи у векторних ілюстраціях «Словника іконок» */
+  const ART_EN = [['Базові блоки · КЛ: 1 · КП: 24', 'Base blocks · CL: 1 · CR: 24'], ['Праворуч унизу робочої області', 'Bottom right of the workspace'],
+    ['Додати блок +', 'Add block +'], ['Додати блок', 'Add block'], ['Відображати', 'Show'], ['приховане', 'hidden'], ['Зона 1', 'Zone 1'],
+    ['Картка', 'Card'], ['Про нас', 'About us'], ['Підтвердити', 'Confirm'], ['Скасувати', 'Cancel'], ['Сітка', 'Grid'], ['Хедер', 'Header']];
+  const artL = (svgStr) => (LANG === 'en' ? ART_EN.reduce((t, [a, b]) => t.split('>' + a + '<').join('>' + b + '<'), svgStr) : svgStr);
   const T = (k, v) => { let s = (HC_T[LANG][k] !== undefined ? HC_T[LANG][k] : HC_T.uk[k]); if (v) Object.keys(v).forEach(n => { s = s.split('{' + n + '}').join(v[n]); }); return s; };
   const EN_IMG = new Set();
   (HC.en.articles || []).forEach(a => { const walk = (b) => { if (b.img) EN_IMG.add(b.img); (b.items || []).forEach(it => it && it.img && EN_IMG.add(it.img)); (b.blocks || []).forEach(walk); }; a.blocks.forEach(walk); });
@@ -364,14 +370,14 @@
   function header() {
     const h = $('#hdr');
     h.innerHTML = `<div class="wrap"><a class="brand" href="#home" aria-label="Exasite — ${T('helpCenter')}, ${T('home')}"><img src="img/logo-full.svg" alt="Exasite" width="159" height="26"><span>${T('helpCenter')}</span></a>
-      <nav class="hdr-nav" aria-label="${T('mainNav')}"><a href="#start" data-nav="start">${T('quickstart')}</a><a href="#cat-start" data-nav="cats">${T('instructions')}</a>${Object.keys(HC.demos).length ? `<a href="#demos" data-nav="demos">${T('demos')}</a>` : ''}</nav>
+      <nav class="hdr-nav" aria-label="${T('mainNav')}"><a href="#start" data-nav="start">${T('quickstart')}</a><a href="#cat-start" data-nav="cats">${T('instructions')}</a>${Object.keys(DEMOS()).length ? `<a href="#demos" data-nav="demos">${T('demos')}</a>` : ''}</nav>
       <div class="hdr-search"></div>
       ${langSwitch()}
       <button type="button" class="menu-btn" aria-haspopup="dialog" aria-label="${T('openMenu')}">${SV.menu}<span>${T('menu')}</span></button></div>`;
     $('.hdr-search', h).appendChild(searchUI({ id: 'hdr', kbd: true }));
     $('.menu-btn', h).addEventListener('click', (e) => openDrawer(e.currentTarget));
     $('#skip').textContent = T('skip');
-    $('#ftr').innerHTML = `<div class="wrap ftr-in"><span>Exasite · ${T('helpCenter').toLowerCase()} · ${LANG === 'en' ? `Content: Exasite guide EXA-01…EXA-14, Ukrainian v2.0 (interface as of ${HC.meta.updated}); English version in progress.` : `Зміст: інструкція Exasite EXA-01…EXA-14, UA v2.0 (інтерфейс станом на ${HC.meta.updated}).`}</span>
+    $('#ftr').innerHTML = `<div class="wrap ftr-in"><span>Exasite · ${T('helpCenter').toLowerCase()} · ${LANG === 'en' ? `Content: Exasite guide EXA-01…EXA-14, English v2.0 (interface as of ${HC.meta.updated}).` : `Зміст: інструкція Exasite EXA-01…EXA-14, UA v2.0 (інтерфейс станом на ${HC.meta.updated}).`}</span>
       <span><a href="#glossary">${T('glossary')}</a> · <a href="#icons">${T('icons')}</a> · <a href="#start">${T('resetProgress')}</a></span></div>`;
   }
   const langSwitch = () => `<div class="lang-sw" role="group" aria-label="${T('lang')}"><button type="button" data-lang="uk" lang="uk" aria-pressed="${LANG === 'uk'}" aria-label="Українська">UA</button><button type="button" data-lang="en" lang="en" aria-pressed="${LANG === 'en'}" aria-label="English">EN</button></div>`;
@@ -394,7 +400,7 @@
     const curCat = curA ? curA.cat : (cur.startsWith('cat-') ? cur.slice(4) : null);
     const top = (h, k) => `<li><a href="#${h}"${cur === h ? ' aria-current="page"' : ''}>${T(k)}</a></li>`;
     return `<nav class="side" aria-label="${T('sections')}">
-      <ul class="nav-top">${top('home', 'home')}${top('start', 'quickstart')}${Object.keys(HC.demos).length ? top('demos', 'demos') : ''}</ul>
+      <ul class="nav-top">${top('home', 'home')}${top('start', 'quickstart')}${Object.keys(DEMOS()).length ? top('demos', 'demos') : ''}</ul>
       ${S.cats.map(c => {
         const arts = S.order.filter(a => a.cat === c.id), r = arts.filter(a => isRead(a.slug)).length;
         const open = navOpen.has(c.id) || c.id === curCat;
@@ -430,7 +436,7 @@
   /* ---------- сторінки ---------- */
   function viewHome() {
     const qs = qsLessons(), done = qs.filter(l => isRead(l.slug)).length;
-    const demos = Object.keys(HC.demos);
+    const demos = Object.keys(DEMOS());
     app.innerHTML = `<div class="wrap">
       <section class="hero"><span class="eyebrow">${T('heroEyebrow')}</span>
         <h1 tabindex="-1">${T('heroTitle')}</h1>
@@ -463,11 +469,11 @@
     bindDemoButtons();
     return 'Exasite — ' + T('helpCenter');
   }
-  const demoMeta = (id) => { const D = HC.demos[id], en = LANG === 'en' && HC.demoText.en[id]; return { D, en, title: en ? en.title : D.title, source: en ? en.source : D.source, result: en ? en.result : D.result }; };
+  const demoMeta = (id) => { const D = DEMOS()[id], en = LANG === 'en' && HC.demoText.en[id]; return { D, en, title: en ? en.title : D.title, source: en ? en.source : D.source, result: en ? en.result : D.result }; };
   function demoCard(id) {
     const m = demoMeta(id), D = m.D, art = DATA.uk.BY[D.article];
     const img = art && findFirstImg(art);
-    return `<div class="demo-card"><div class="dthumb">${D.thumb ? `<img src="img/demo/${D.thumb}.webp" alt="" loading="lazy">` : img ? `<img src="img/${img}.webp" alt="" loading="lazy">` : ''}</div>
+    return `<div class="demo-card"><div class="dthumb">${D.thumb ? `<img src="img/${D.thumbDir || 'demo'}/${D.thumb}.webp" alt="" loading="lazy">` : img ? `<img src="img/${img}.webp" alt="" loading="lazy">` : ''}</div>
       <h3${LANG === 'en' && !m.en ? ' lang="uk"' : ''}>${esc(m.title)}</h3><div class="dmeta"><span>${D.steps.length - 1} ${T('steps')}</span><span>${esc(m.source)}</span>${LANG === 'en' && !m.en ? `<span class="badge">${T('uaOnlyBadge')}</span>` : ''}${P.demos[id] ? `<span class="badge read">${SV.check}${T('passedDemo')}</span>` : ''}</div>
       <button type="button" class="btn primary" data-demo="${id}">${SV.play}${T('startDemo')}</button></div>`;
   }
@@ -519,7 +525,7 @@
     app.innerHTML = `<div class="wrap layout">${sidebar('demos')}<main id="main">
       ${crumbs([[T('home'), 'home'], [T('demos')]])}
       <div class="page-head"><span class="eyebrow">${T('demosEyebrow')}</span><h1 tabindex="-1">${T('demos')}</h1><p>${T('demosLead')}</p></div>
-      <div class="demo-list">${Object.keys(HC.demos).map(id => demoCard(id)).join('')}</div>
+      <div class="demo-list">${Object.keys(DEMOS()).map(id => demoCard(id)).join('')}</div>
       <div class="missing" style="margin-top:24px">${SV.file}<div>${T('noLoginDemo')}</div></div>
     </main></div>`;
     bindDemoButtons();
@@ -577,7 +583,7 @@
         const fi = figList.length; figList.push({ img: full, cap: t.title + ' — ' + t.where });
         return `<section class="ic-grp" id="icons--${g.id}" aria-labelledby="ich-${g.id}"><h2 id="ich-${g.id}">${esc(t.title)}</h2>
           <p class="ic-where"><b>${T('whereOnScreen')}:</b> ${esc(t.where)}</p>
-          <div class="ic-body"><figure class="ic-crop"><button type="button" class="fig-btn" data-fig="${fi}" aria-label="${T('fullShot')}: ${esc(t.title)}">${HC.iconArt && HC.iconArt[g.id] ? HC.iconArt[g.id]() : `<img src="img/crops/${g.crop}.webp" alt="${esc(t.title)}" loading="lazy">`}<span class="zoom">${SV.zoom}</span></button><figcaption>${T('fragNote')} · ${g.full}${LANG === 'en' && full === g.full ? '_UI-UA' : ''}</figcaption></figure>
+          <div class="ic-body"><figure class="ic-crop"><button type="button" class="fig-btn" data-fig="${fi}" aria-label="${T('fullShot')}: ${esc(t.title)}">${HC.iconArt && HC.iconArt[g.id] ? artL(HC.iconArt[g.id]()) : `<img src="img/crops/${g.crop}${LANG === 'en' ? '_en' : ''}.webp" alt="${esc(t.title)}" loading="lazy">`}<span class="zoom">${SV.zoom}</span></button><figcaption>${T('fragNote')} · ${g.full}${LANG === 'en' && full === g.full ? '_UI-UA' : ''}</figcaption></figure>
           <div class="tbl-wrap"><table class="icons"><thead><tr><th scope="col">${T('iconCol')}</th><th scope="col">${T('meaning')}</th></tr></thead><tbody>
           ${g.items.map(it => { const v = it[LANG] || it.uk, sl = v[2].split('#')[0], ta = S.BY[sl];
             return `<tr><td class="ic-g">${it.glyph ? `<span class="ticon big">${GLYPH[it.glyph] || ''}</span>` : `<code>${esc(it.text)}</code>`}</td><td><b>${esc(v[0])}</b><br>${esc(v[1])}${ta ? ` <a href="${moreHref(v[2])}"${ta.uaOnly ? ' lang="uk"' : ''}>${T('more')}</a>` : ''}</td></tr>`; }).join('')}
@@ -595,7 +601,7 @@
       ${crumbs([[T('home'), 'home'], [T('map')]])}
       ${LANG === 'en' ? `<div class="notice">${SV.info}<div>${T('mapUaOnly')}</div></div>` : ''}
       <div lang="uk"><div class="page-head"><span class="eyebrow">Перевірка повноти</span><h1 tabindex="-1">Карта відповідності</h1><p>Кожен розділ і тема вихідних посібників та сторінка прототипу, на яку їх перенесено. Натисніть посилання, щоб перевірити текст.</p></div>
-      <div class="stat-row"><div><b>${HC.meta.sources.length}</b>посібники-джерела</div><div><b>${HC.sourceMap.length}</b>розділів і тем джерела</div><div><b>${U.order.length}</b>статей прототипу</div><div><b>${Object.keys(HC.demos).length}</b>демонстрацій</div><div><b>${HC.en.articles.length}</b>статей англійською</div><div><b>${U.order.filter(a => !covered.has(a.slug)).length}</b>статей без джерела</div></div>
+      <div class="stat-row"><div><b>${HC.meta.sources.length}</b>посібники-джерела</div><div><b>${HC.sourceMap.length}</b>розділів і тем джерела</div><div><b>${U.order.length}</b>статей прототипу</div><div><b>${Object.keys(DEMOS()).length}</b>демонстрацій</div><div><b>${HC.en.articles.length}</b>статей англійською</div><div><b>${U.order.filter(a => !covered.has(a.slug)).length}</b>статей без джерела</div></div>
       <h2 style="font-size:20px">Джерела</h2>
       <div class="tbl-wrap"><table><thead><tr><th>Код</th><th>Посібник</th><th>Версія</th><th>Статус</th></tr></thead><tbody>${HC.meta.sources.map(s => `<tr><td>${s.code}</td><td>${s.url ? `<a href="${s.url}" target="_blank" rel="noopener">${esc(s.title)}</a>` : esc(s.title)}</td><td>${s.version}</td><td>${esc(s.status)}</td></tr>`).join('')}</tbody></table></div>
       <h2 style="font-size:20px;margin-top:32px">Розділи джерела → сторінки</h2>
@@ -657,8 +663,8 @@
     const body = a.blocks.map(b => block(b, a)).join('');
     TL = (k) => T(k);
     const prev = S.order[a.idx - 1], next = S.order[a.idx + 1];
-    const dm = a.demo && HC.demos[a.demo] && demoMeta(a.demo);
-    const demoIds = Object.keys(HC.demos || {}).filter(id => HC.demos[id].article === slug);
+    const dm = a.demo && DEMOS()[a.demo] && demoMeta(a.demo);
+    const demoIds = Object.keys(DEMOS() || {}).filter(id => DEMOS()[id].article === slug);
     const demoBox = demoIds.map(id => { const m = demoMeta(id); return `<div class="demo-launch" style="margin-bottom:14px"><div><b>${T('tryInDemo')}</b><span>${esc(m.title)} · ${m.D.steps.length - 1} ${T('steps')} · ${T('noRealData')}</span></div><button type="button" class="btn primary" data-demo="${id}">${SV.play}${T('start')}</button></div>`; }).join('') + (demoIds.length ? '<div style="height:12px"></div>' : '');
     const tocHtml = tocItems.map(t => `<a href="#${slug}--${t.id}" data-toc="${t.id}" class="${t.lvl === 'h3' ? 'sub' : ''}">${esc(t.text)}</a>`).join('');
     const L = al !== LANG ? ' lang="uk"' : '';
@@ -777,7 +783,7 @@
     else if (base === 'glossary') { title = viewGlossary(); }
     else if (base === 'icons') { title = viewIcons(); }
     else if (h.startsWith('cat-')) { title = viewCat(h.slice(4)); navKey = 'cats'; }
-    else if (h.startsWith('demo-') && HC.demos[h.slice(5)]) { title = viewDemos(); navKey = 'demos'; setTimeout(() => openDemo(h.slice(5), null), 0); }
+    else if (h.startsWith('demo-') && DEMOS()[h.slice(5)]) { title = viewDemos(); navKey = 'demos'; setTimeout(() => openDemo(h.slice(5), null), 0); }
     else { title = viewArticle(base); if (title) navKey = 'cats'; }
     if (!title) title = viewNotFound(h);
     document.title = title;
@@ -880,11 +886,11 @@
   }
   const reduceMotion = () => window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   function openDemo(id, opener) {
-    const D = HC.demos[id]; if (!D) return;
+    const D = DEMOS()[id]; if (!D) return;
     const meta = demoMeta(id), en = meta.en;
     const total = D.steps.length - 1;
-    D.steps.forEach((st) => { const m = /img\/demo\/[^"]+?\.webp/.exec(st.render()); if (m) { const im = new Image(); im.src = m[0]; } }); /* кадри наперед — зміна без затримки */
-    const tips = D.steps.map((s, i) => (s.final ? meta.result : (en && en.tips[i]) || s.tip));
+    D.steps.forEach((st) => { const m = /img\/demo(?:_en)?\/[^"]+?\.webp/.exec(st.render()); if (m) { const im = new Image(); im.src = m[0]; } }); /* кадри наперед — зміна без затримки */
+    const tips = D.steps.map((s, i) => (s.final ? meta.result : (en && en.tips && en.tips[i]) || s.tip));
     const uaDemo = LANG === 'en' && !en;
     HC.mockLang = LANG === 'en' && en ? 'en' : 'uk';
     let k = 0, wrong = false, playing = false, timer = null, showAll = false;
