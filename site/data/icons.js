@@ -51,7 +51,7 @@ HC.iconGroups = [
       { glyph: 'plus', uk: ['Додати зону', 'Відкриває вікно «Створення зони»: нова зона або збережена.', 'snapshots#zone'], en: ['Add zone', 'Opens the “Create zone” window: a new zone or a saved one.', 'snapshots#zone'] }
     ] },
   { id: 'block', crop: 'block-btns', full: 'EXA-04_S12', more: 'block-actions', uaOnlyArticle: false,
-    uk: { title: 'Кнопки блока', where: 'Ліворуч від блока, коли ви клацаєте на нього' },
+    uk: { title: 'Кнопки блока', where: 'Ліворуч від блока, коли ви клікаєте на нього' },
     en: { title: 'Block buttons', where: 'To the left of a block when you click it' },
     items: [
       { glyph: 'gear', uk: ['Шестерня', 'Відкриває панель налаштувань блока.', 'block-actions'], en: ['Gear', 'Opens the block settings panel.', 'block-actions'] },
